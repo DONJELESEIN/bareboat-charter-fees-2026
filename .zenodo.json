@@ -1,0 +1,35 @@
+{
+  "title": "Bareboat Yacht & Catamaran Charter Statutory Fees & True All-In Cost Dataset (2026–2027)",
+  "description": "Open, machine-readable 2026–2027 dataset (JSON & CSV, CC BY 4.0) covering 10 major global bareboat sailing grounds (Croatia Split & Dubrovnik, Greece Cyclades/Ionian/Saronic, British Virgin Islands, Sardinia & Corsica, Balearics, French Polynesia, Seychelles): verified statutory cruising taxes, marine national park fees, ACI/marina multihull surcharges, transit logs, damage waivers, and 6 audited head-to-head cost comparisons. Companion dataset for BareboatCost (https://bareboatcost.com/).",
+  "upload_type": "dataset",
+  "access_right": "open",
+  "license": "CC-BY-4.0",
+  "creators": [
+    {
+      "name": "JLS Corp"
+    }
+  ],
+  "keywords": [
+    "sailing",
+    "bareboat-charter",
+    "yacht-charter",
+    "catamaran",
+    "maritime-fees",
+    "nautical-taxes",
+    "travel",
+    "open-data",
+    "dataset"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://bareboatcost.com/",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://bareboatcost.com/llms.txt",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

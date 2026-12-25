@@ -1,0 +1,3375 @@
+{
+  "meta": {
+    "project": "bareboatcost.com",
+    "dataset_name": "bareboatcost.com — Verified 2026–2027 Bareboat Yacht & Catamaran Charter True All-In Cost Dataset",
+    "dataset_version": "2026.12.25-prod-audited",
+    "season_coverage": "2026–2027",
+    "verified_date": "2026-12-25",
+    "audit_notes": [
+      "Split high-season summary reconciled to exact line-item sum: €8,600 base + €2,156 extras = €10,756 (€1,345/person, +25.1%), fixing a -€40 static summary discrepancy.",
+      "Croatian skipper tourist tax harmonized (+€9/wk at 6 paying guests) with vs_pairs[3]; employed professional crew on an eVisitor Crew List exemption code are legally €0.",
+      "Greek outboard_included_in_pack: true respected (€0 extra outboard fee in model calculations, matching vs_pairs)."
+    ],
+    "base_currency": "EUR",
+    "fx_reference_dec_2026": {
+      "EUR_to_USD": 1.08,
+      "USD_to_EUR": 0.926,
+      "EUR_to_XPF": 119.33,
+      "EUR_to_SCR": 15.2,
+      "note": "Indicative conversion ratios used to normalize USD, XPF, and SCR tariffs into EUR alongside exact native currency figures."
+    },
+    "classification_policy": {
+      "verified_statutory": "Official government, customs, tax-authority, national-park, municipal, or official marina-network tariff verified live against primary sources on 2026-12-25.",
+      "market_estimate": "2026–2027 bareboat market range synthesized across major charter fleets and marketplaces (weekly base hire, transit log, skipper/hostess, damage waiver, fuel, and galley provisioning)."
+    },
+    "apa_explainer": {
+      "bareboat_apa_pct": 0,
+      "crewed_myba_apa_pct_range": [
+        25,
+        35
+      ],
+      "data_confidence": "market_estimate",
+      "note": "Standard bareboat charters do NOT charge an Advance Provisioning Allowance (APA = 0%). Instead, crews pay local mandatory extras, moorings, diesel, taxes, and groceries directly out of a shared crew kitty. Luxury crewed charters under MYBA terms collect a 25%–35% APA float upfront."
+    },
+    "sailing_grounds_count": 10,
+    "vs_pairs_count": 6,
+    "primary_official_sources": [
+      {
+        "name": "Croatia Nautical Tourist Tax (eVisitor)",
+        "url": "https://nautika.evisitor.hr/",
+        "scope": "Official Croatian nautical tourist tax (flat-rate by boat length or €1.33/adult/night)"
+      },
+      {
+        "name": "Croatia Navigation Vignette (eNautika)",
+        "url": "https://enautika.pomorstvo.hr/",
+        "scope": "Ministry of the Sea safety of navigation & marine pollution fee"
+      },
+      {
+        "name": "ACI Marinas Croatia Official Price Lists",
+        "url": "https://aci-marinas.com/",
+        "scope": "Official 2025–2026 daily wet berth tariffs, +100% multihull surcharge, Dubrovnik +30% Fri–Sat surcharge"
+      },
+      {
+        "name": "Greece AADE e-TEPAI Cruising Tax",
+        "url": "https://www1.aade.gr/aadeapps2/etepai/",
+        "scope": "Official Greek recreational vessel cruising tax (€33/mo 10–12m; €8/m/mo over 12m)"
+      },
+      {
+        "name": "BVI National Parks Trust (Marine Conservation Permit)",
+        "url": "https://www.bvinpt.org/",
+        "scope": "BVI NPT marine conservation mooring permit ($160/week up to 8 guests, +$10/extra guest)"
+      },
+      {
+        "name": "Parco Nazionale Arcipelago di La Maddalena",
+        "url": "https://autorizzazioni.lamaddalenapark.it/",
+        "scope": "Mandatory navigation & anchoring permit (40% sailboat discount, 5% PagoPA online discount)"
+      },
+      {
+        "name": "Port de Plaisance de Bonifacio Tariffs",
+        "url": "https://bonifacio-marina.corsica/",
+        "scope": "Official surface-area (LOA × beam m²) nightly tariffs + Anse de la Caténa buoy rates"
+      },
+      {
+        "name": "PortsIB Balearics Posidonia Eco-Buoy Reservations",
+        "url": "https://reservas.portsib.es/",
+        "scope": "Official overnight Posidonia eco-mooring rates (€36.30 for 12m, €53.24 for 15m)"
+      },
+      {
+        "name": "Balearic Posidonia Conservation Atlas",
+        "url": "https://atlasposidonia.com/",
+        "scope": "Protected Posidonia oceanica seagrass anchoring exclusion zones"
+      },
+      {
+        "name": "Seychelles Parks and Gardens Authority (SPGA)",
+        "url": "https://www.spga.gov.sc/",
+        "scope": "Official marine park entry (SCR 200–300/pax/day) and overnight yacht buoy fees (SCR 250/night)"
+      },
+      {
+        "name": "Seychelles Ministry of Finance — Tourism Environmental Sustainability Levy",
+        "url": "https://www.finance.gov.sc/",
+        "scope": "Official SCR 100/person/night environmental levy applicable to yachts"
+      }
+    ]
+  },
+  "vessel_classes": {
+    "monohull_40": {
+      "id": "monohull_40",
+      "label": "38–42ft Monohull (3–4 Cabins)",
+      "typical_loa_m": 12.3,
+      "typical_beam_m": 4,
+      "footprint_sqm": 49.2,
+      "optimal_crew": 6,
+      "max_crew": 8,
+      "typical_models": [
+        "Beneteau Oceanis 40.1",
+        "Jeanneau Sun Odyssey 410",
+        "Bavaria Cruiser 41",
+        "Dufour 41"
+      ],
+      "engine_spec": "Single 40hp diesel auxiliary",
+      "fuel_burn_lph_range": [
+        2.2,
+        3.5
+      ],
+      "default_berth_multiplier": 1,
+      "data_confidence": "market_estimate"
+    },
+    "catamaran_42": {
+      "id": "catamaran_42",
+      "label": "40–45ft Catamaran (4 Cabins + Forepeaks)",
+      "typical_loa_m": 12.8,
+      "typical_beam_m": 7.7,
+      "footprint_sqm": 98.6,
+      "optimal_crew": 8,
+      "max_crew": 10,
+      "typical_models": [
+        "Lagoon 42",
+        "Fountaine Pajot Astrea 42",
+        "Bali 4.2",
+        "Leopard 42"
+      ],
+      "engine_spec": "Twin 45hp diesel engines + optional 7kW generator",
+      "fuel_burn_lph_range": [
+        4,
+        6.5
+      ],
+      "default_berth_multiplier": 1.8,
+      "data_confidence": "market_estimate"
+    }
+  },
+  "sailing_grounds": [
+    {
+      "id": "croatia-split",
+      "slug": "croatia-split",
+      "name": "Croatia — Split & Dalmatian Islands",
+      "short_name": "Croatia (Split)",
+      "country": "Croatia",
+      "region": "Adriatic Sea / Mediterranean",
+      "primary_base": "ACI Marina Split / Marina Kaštela",
+      "coordinates": {
+        "lat": 43.5081,
+        "lng": 16.4402
+      },
+      "sailing_profile": {
+        "difficulty": "Beginner–Intermediate",
+        "wind_system": "Maestral (NW afternoon thermal) with occasional Bura (NE) or Jugo (SE)",
+        "typical_wind_knots": [
+          10,
+          18
+        ],
+        "peak_gust_knots": 30,
+        "license_required": "Mandatory valid skipper license (ICC / RYA Day Skipper or Croatian Voditelj Brodice Cat B) + separate VHF Short Range Certificate (SRC).",
+        "best_months": [
+          "May",
+          "Jun",
+          "Sep",
+          "Oct"
+        ],
+        "peak_months": [
+          "Jul",
+          "Aug"
+        ],
+        "shoulder_months": [
+          "May",
+          "Jun",
+          "Sep"
+        ],
+        "low_months": [
+          "Apr",
+          "Oct"
+        ],
+        "monthly_season_matrix": {
+          "Jan": {
+            "tier": "off",
+            "multiplier": 0.45,
+            "avg_wind_kt": 16,
+            "rating_1_5": 1
+          },
+          "Feb": {
+            "tier": "off",
+            "multiplier": 0.45,
+            "avg_wind_kt": 15,
+            "rating_1_5": 1
+          },
+          "Mar": {
+            "tier": "off",
+            "multiplier": 0.5,
+            "avg_wind_kt": 14,
+            "rating_1_5": 2
+          },
+          "Apr": {
+            "tier": "low",
+            "multiplier": 0.55,
+            "avg_wind_kt": 13,
+            "rating_1_5": 3
+          },
+          "May": {
+            "tier": "shoulder",
+            "multiplier": 0.72,
+            "avg_wind_kt": 12,
+            "rating_1_5": 5
+          },
+          "Jun": {
+            "tier": "shoulder",
+            "multiplier": 0.85,
+            "avg_wind_kt": 13,
+            "rating_1_5": 5
+          },
+          "Jul": {
+            "tier": "peak",
+            "multiplier": 1,
+            "avg_wind_kt": 14,
+            "rating_1_5": 4
+          },
+          "Aug": {
+            "tier": "peak",
+            "multiplier": 1.08,
+            "avg_wind_kt": 14,
+            "rating_1_5": 4
+          },
+          "Sep": {
+            "tier": "shoulder",
+            "multiplier": 0.8,
+            "avg_wind_kt": 13,
+            "rating_1_5": 5
+          },
+          "Oct": {
+            "tier": "low",
+            "multiplier": 0.58,
+            "avg_wind_kt": 13,
+            "rating_1_5": 4
+          },
+          "Nov": {
+            "tier": "off",
+            "multiplier": 0.48,
+            "avg_wind_kt": 15,
+            "rating_1_5": 2
+          },
+          "Dec": {
+            "tier": "off",
+            "multiplier": 0.45,
+            "avg_wind_kt": 16,
+            "rating_1_5": 1
+          }
+        }
+      },
+      "weekly_base_charter_eur": {
+        "data_confidence": "market_estimate",
+        "monohull_40": {
+          "low": 2050,
+          "shoulder": 3100,
+          "peak": 4400,
+          "range_eur": [
+            1700,
+            5200
+          ]
+        },
+        "catamaran_42": {
+          "low": 3600,
+          "shoulder": 5800,
+          "peak": 8600,
+          "range_eur": [
+            3000,
+            10200
+          ]
+        }
+      },
+      "mandatory_base_extras": {
+        "transit_log_eur": {
+          "monohull_40": 290,
+          "catamaran_42": 390,
+          "range_eur": [
+            220,
+            460
+          ],
+          "includes": "Final cleaning, bed linen & towels, cooking gas, diver check-out, Wi-Fi router, permit paperwork",
+          "data_confidence": "market_estimate"
+        },
+        "outboard_and_toys_eur": {
+          "outboard_included_in_pack": false,
+          "outboard_extra_eur": 100,
+          "sup_weekly_eur": 120,
+          "data_confidence": "market_estimate"
+        }
+      },
+      "statutory_taxes_and_permits": [
+        {
+          "id": "hr_tourist_tax",
+          "name": "Croatian Nautical Tourist Tax (Boravišna pristojba)",
+          "data_confidence": "verified_statutory",
+          "pricing_model": "per_person_per_night_or_flat_vessel",
+          "native_amount": "€1.33/adult/night (children 12–18 €0.67; <12 free) OR flat-rate by length: €46.45 (9–12m) / €65.03 (12–15m) for up to 8 days",
+          "estimated_week_eur_monohull_6pax": 56,
+          "estimated_week_eur_catamaran_8pax": 74,
+          "payment_method": "Charter base collects per person/night (~€1.33–€1.35/pax/night) at check-in; private boats pay online via nautika.evisitor.hr",
+          "official_portal_url": "https://nautika.evisitor.hr/",
+          "source_name": "Croatian National Tourist Board — eVisitor Nautical Portal",
+          "verified_date": "2026-12-25",
+          "notes": "Charter fleets legally collect tourist tax per passenger per night via eVisitor (nautika.evisitor.hr); navigation safety vignette & crew lists run on eNautika (enautika.pomorstvo.hr, normally held by the fleet). Model conservatively budgets €1.33/night for a hired skipper (+€9–€10/wk) matching common base check-in billing; locally employed professional crew registered under the eVisitor crew-exemption code are legally exempt (€0)."
+        },
+        {
+          "id": "hr_kornati_park_optional",
+          "name": "Croatian Marine National Park Ticket (e.g., Kornati / Telašćica, if visiting)",
+          "data_confidence": "verified_statutory",
+          "pricing_model": "per_boat_per_day_conditional",
+          "native_amount": "11–17.99m vessel: €50/day low (online) / €95/day peak Jun–Sep (online); doubles to €190/day if bought on-site from rangers",
+          "estimated_week_eur_monohull_6pax": 0,
+          "estimated_week_eur_catamaran_8pax": 0,
+          "optional_trigger_eur_peak": 95,
+          "payment_method": "Online advance ticket via mySea / park portal (50% cheaper than ranger payment on water)",
+          "official_portal_url": "https://www.np-kornati.hr/",
+          "source_name": "NP Kornati Official Nautical Tariff (2025–2026)",
+          "verified_date": "2026-12-25",
+          "notes": "Only triggered if itinerary enters Kornati or Mljet National Park; Split-to-Hvar/Vis/Korčula routes do not require Kornati tickets."
+        }
+      ],
+      "mooring_and_marina_rates_nightly_eur": {
+        "marina_data_confidence": "verified_statutory",
+        "marina_peak_monohull_eur": 122,
+        "marina_peak_catamaran_eur": 244,
+        "marina_shoulder_monohull_eur": 102,
+        "marina_shoulder_catamaran_eur": 184,
+        "catamaran_surcharge_pct": 100,
+        "verified_marina_benchmarks": [
+          {
+            "marina": "ACI Marina Split (12–13m peak)",
+            "monohull_eur": 120,
+            "catamaran_eur": 240,
+            "data_confidence": "verified_statutory",
+            "source_url": "https://aci-marinas.com/",
+            "notes": "Official ACI daily wet berth incl. 25% VAT, standard water & electricity; +100% multihull surcharge."
+          },
+          {
+            "marina": "ACI Marina Palmižana / Hvar (12–13m peak Jun–Sep)",
+            "monohull_eur": 108,
+            "catamaran_eur": 216,
+            "data_confidence": "verified_statutory",
+            "source_url": "https://aci-marinas.com/",
+            "notes": "Seasonal Apr 1–Oct 31; strict +100% catamaran surcharge Jun 1–Sep 30."
+          },
+          {
+            "marina": "ACI Marina Korčula (12–13m peak Jul–Aug)",
+            "monohull_eur": 157,
+            "catamaran_eur": 314,
+            "data_confidence": "verified_statutory",
+            "source_url": "https://aci-marinas.com/",
+            "notes": "Official ACI Korčula price list: €157.05 (12–13m) / €169.61 (13–14m) peak monohull, +100% catamaran."
+          }
+        ],
+        "buoy_data_confidence": "market_estimate",
+        "mooring_buoy_monohull_eur": 45,
+        "mooring_buoy_catamaran_eur": 65,
+        "buoy_notes": "Concession buoy fields around Brač, Pakleni, Vis, and Šolta charge €35–€65/night (no shore power/water). Konoba restaurant buoys are often free with crew dinner.",
+        "free_anchorage_eur": 0,
+        "free_anchorage_feasibility": "High",
+        "anchorage_notes": "Hundreds of sheltered coves allow free anchoring outside concession fields (must anchor >300m outside buoy concessions).",
+        "base_nights_included": true,
+        "typical_away_nights_per_week": 5
+      },
+      "iconic_stops": [
+        {
+          "name": "ACI Split / Kaštela (Base)",
+          "lat": 43.502,
+          "lng": 16.43,
+          "type": "marina",
+          "night_mono_eur": 0,
+          "night_cat_eur": 0,
+          "data_confidence": "market_estimate",
+          "note": "Home base nights (Sat–Sat embarkation & Fri return) included in charter."
+        },
+        {
+          "name": "Milna (Brač)",
+          "lat": 43.326,
+          "lng": 16.448,
+          "type": "marina",
+          "night_mono_eur": 115,
+          "night_cat_eur": 230,
+          "data_confidence": "verified_statutory",
+          "note": "ACI Marina Milna; sheltered western harbor."
+        },
+        {
+          "name": "Palmižana (Pakleni / Hvar)",
+          "lat": 43.162,
+          "lng": 16.394,
+          "type": "marina",
+          "night_mono_eur": 108,
+          "night_cat_eur": 216,
+          "data_confidence": "verified_statutory",
+          "note": "Book via ACI App 2–3 days ahead in July–August; water taxi to Hvar Town."
+        },
+        {
+          "name": "Komiža / Stončica (Vis)",
+          "lat": 43.044,
+          "lng": 16.088,
+          "type": "buoy",
+          "night_mono_eur": 48,
+          "night_cat_eur": 68,
+          "data_confidence": "market_estimate",
+          "note": "Municipal mooring buoys or free anchoring in Stončica bay."
+        },
+        {
+          "name": "ACI Korčula",
+          "lat": 42.959,
+          "lng": 17.139,
+          "type": "marina",
+          "night_mono_eur": 157,
+          "night_cat_eur": 314,
+          "data_confidence": "verified_statutory",
+          "note": "Prime walled-town marina; peak catamaran berth exceeds €310/night."
+        }
+      ],
+      "crew_and_staffing_eur": {
+        "data_confidence": "market_estimate",
+        "skipper_per_day_eur": 210,
+        "skipper_week_eur": 1470,
+        "skipper_meals_per_day_eur": 35,
+        "hostess_per_day_eur": 170,
+        "hostess_week_eur": 1190,
+        "hostess_meals_per_day_eur": 35,
+        "customary_tip_pct_on_crew": 10
+      },
+      "security_deposit_and_waiver_eur": {
+        "data_confidence": "market_estimate",
+        "refundable_deposit_monohull_eur": 2500,
+        "refundable_deposit_catamaran_eur": 4000,
+        "damage_waiver_nonrefundable_monohull_eur": 280,
+        "damage_waiver_nonrefundable_catamaran_eur": 420,
+        "reduced_refundable_excess_eur": 400
+      },
+      "fuel_and_provisioning_week_eur": {
+        "data_confidence": "market_estimate",
+        "fuel_monohull_week_eur": 150,
+        "fuel_catamaran_week_eur": 280,
+        "water_utilities_week_eur": 30,
+        "provisioning_per_person_week_eur": 190
+      },
+      "true_all_in_summary_example_eur": {
+        "scenario": "7d Peak Bareboat (Catamaran 42ft, 8 crew, Damage Waiver, 3 marina + 2 buoy nights, fuel + tourist tax + transit log + outboard; excl. groceries)",
+        "advertised_base_eur": 8600,
+        "hidden_extras_total_eur": 2156,
+        "hidden_markup_pct": 25.1,
+        "true_all_in_eur": 10756,
+        "per_person_eur": 1345
+      }
+    },
+    {
+      "id": "croatia-dubrovnik",
+      "slug": "croatia-dubrovnik",
+      "name": "Croatia — Dubrovnik, Elaphiti & Mljet",
+      "short_name": "Croatia (Dubrovnik)",
+      "country": "Croatia",
+      "region": "Southern Adriatic / Mediterranean",
+      "primary_base": "ACI Marina Dubrovnik (Komolac)",
+      "coordinates": {
+        "lat": 42.6699,
+        "lng": 18.1266
+      },
+      "sailing_profile": {
+        "difficulty": "Beginner–Intermediate",
+        "wind_system": "Afternoon NW Maestral; clean island channels between Elaphiti, Mljet & Korčula",
+        "typical_wind_knots": [
+          10,
+          18
+        ],
+        "peak_gust_knots": 28,
+        "license_required": "Mandatory valid skipper license (ICC / RYA Day Skipper or Croatian Cat B) + VHF SRC.",
+        "best_months": [
+          "May",
+          "Jun",
+          "Sep",
+          "Oct"
+        ],
+        "peak_months": [
+          "Jul",
+          "Aug"
+        ],
+        "shoulder_months": [
+          "May",
+          "Jun",
+          "Sep"
+        ],
+        "low_months": [
+          "Apr",
+          "Oct"
+        ],
+        "monthly_season_matrix": {
+          "Jan": {
+            "tier": "off",
+            "multiplier": 0.45,
+            "avg_wind_kt": 15,
+            "rating_1_5": 1
+          },
+          "Feb": {
+            "tier": "off",
+            "multiplier": 0.45,
+            "avg_wind_kt": 15,
+            "rating_1_5": 1
+          },
+          "Mar": {
+            "tier": "off",
+            "multiplier": 0.5,
+            "avg_wind_kt": 14,
+            "rating_1_5": 2
+          },
+          "Apr": {
+            "tier": "low",
+            "multiplier": 0.56,
+            "avg_wind_kt": 13,
+            "rating_1_5": 3
+          },
+          "May": {
+            "tier": "shoulder",
+            "multiplier": 0.74,
+            "avg_wind_kt": 12,
+            "rating_1_5": 5
+          },
+          "Jun": {
+            "tier": "shoulder",
+            "multiplier": 0.86,
+            "avg_wind_kt": 13,
+            "rating_1_5": 5
+          },
+          "Jul": {
+            "tier": "peak",
+            "multiplier": 1,
+            "avg_wind_kt": 14,
+            "rating_1_5": 4
+          },
+          "Aug": {
+            "tier": "peak",
+            "multiplier": 1.08,
+            "avg_wind_kt": 14,
+            "rating_1_5": 4
+          },
+          "Sep": {
+            "tier": "shoulder",
+            "multiplier": 0.82,
+            "avg_wind_kt": 13,
+            "rating_1_5": 5
+          },
+          "Oct": {
+            "tier": "low",
+            "multiplier": 0.6,
+            "avg_wind_kt": 13,
+            "rating_1_5": 4
+          },
+          "Nov": {
+            "tier": "off",
+            "multiplier": 0.48,
+            "avg_wind_kt": 15,
+            "rating_1_5": 2
+          },
+          "Dec": {
+            "tier": "off",
+            "multiplier": 0.45,
+            "avg_wind_kt": 16,
+            "rating_1_5": 1
+          }
+        }
+      },
+      "weekly_base_charter_eur": {
+        "data_confidence": "market_estimate",
+        "monohull_40": {
+          "low": 2150,
+          "shoulder": 3250,
+          "peak": 4600,
+          "range_eur": [
+            1800,
+            5400
+          ]
+        },
+        "catamaran_42": {
+          "low": 3800,
+          "shoulder": 6100,
+          "peak": 8900,
+          "range_eur": [
+            3200,
+            10600
+          ]
+        }
+      },
+      "mandatory_base_extras": {
+        "transit_log_eur": {
+          "monohull_40": 300,
+          "catamaran_42": 400,
+          "range_eur": [
+            240,
+            480
+          ],
+          "includes": "Final cleaning, linen, gas, check-out diver, base admin",
+          "data_confidence": "market_estimate"
+        },
+        "outboard_and_toys_eur": {
+          "outboard_included_in_pack": false,
+          "outboard_extra_eur": 100,
+          "sup_weekly_eur": 120,
+          "data_confidence": "market_estimate"
+        }
+      },
+      "statutory_taxes_and_permits": [
+        {
+          "id": "hr_tourist_tax_dbv",
+          "name": "Croatian Nautical Tourist Tax (Boravišna pristojba)",
+          "data_confidence": "verified_statutory",
+          "pricing_model": "per_person_per_night_or_flat_vessel",
+          "native_amount": "€1.33/adult/night (children 12–18 €0.67; <12 free) OR flat-rate €65.03 (12–15m, up to 8 days)",
+          "estimated_week_eur_monohull_6pax": 56,
+          "estimated_week_eur_catamaran_8pax": 74,
+          "payment_method": "Paid per passenger at check-in or online via nautika.evisitor.hr",
+          "official_portal_url": "https://nautika.evisitor.hr/",
+          "source_name": "Croatian National Tourist Board — eVisitor Nautical Portal",
+          "verified_date": "2026-12-25",
+          "notes": "Same national statutory eVisitor table as Split; mandatory for every night aboard. Model conservatively includes €1.33/night for a hired skipper (+€9–€10/wk); employed professional crew registered under eVisitor crew-exemption code are legally exempt (€0)."
+        },
+        {
+          "id": "hr_mljet_park",
+          "name": "Mljet National Park Entry (Pomena / Polače)",
+          "data_confidence": "verified_statutory",
+          "pricing_model": "per_person_or_vessel_park_entry",
+          "native_amount": "€25/adult park ticket in peak summer (Jun–Sep) + concession quay/mooring arrangements at Pomena/Polače",
+          "estimated_week_eur_monohull_6pax": 150,
+          "estimated_week_eur_catamaran_8pax": 200,
+          "payment_method": "NP Mljet official webshop or park reception in Pomena/Polače",
+          "official_portal_url": "https://np-mljet.hr/",
+          "source_name": "National Park Mljet Official Tariff",
+          "verified_date": "2026-12-25",
+          "notes": "Almost every Dubrovnik charter visits Mljet Lakes; restaurant mooring in Pomena/Polače is often complimentary with dinner, while NP Lakes entry ticket remains mandatory."
+        }
+      ],
+      "mooring_and_marina_rates_nightly_eur": {
+        "marina_data_confidence": "verified_statutory",
+        "marina_peak_monohull_eur": 144,
+        "marina_peak_catamaran_eur": 288,
+        "marina_shoulder_monohull_eur": 136,
+        "marina_shoulder_catamaran_eur": 272,
+        "catamaran_surcharge_pct": 100,
+        "verified_marina_benchmarks": [
+          {
+            "marina": "ACI Marina Dubrovnik (12–13m peak Sun–Thu / Fri–Sat +30%)",
+            "monohull_eur": 144,
+            "catamaran_eur": 288,
+            "data_confidence": "verified_statutory",
+            "source_url": "https://aci-marinas.com/",
+            "notes": "Official ACI Dubrovnik tariff: €144 (Sun–Thu) / €187.20 (+30% Fri–Sat) for 12–13m monohull; +100% multihull; fresh water metered separately!"
+          },
+          {
+            "marina": "ACI Marina Korčula (12–13m peak Jul–Aug)",
+            "monohull_eur": 157,
+            "catamaran_eur": 314,
+            "data_confidence": "verified_statutory",
+            "source_url": "https://aci-marinas.com/",
+            "notes": "Official ACI Korčula price list: €157.05 (12–13m) peak monohull, +100% catamaran."
+          }
+        ],
+        "buoy_data_confidence": "market_estimate",
+        "mooring_buoy_monohull_eur": 45,
+        "mooring_buoy_catamaran_eur": 65,
+        "buoy_notes": "Elaphiti (Šipan, Lopud) and Lastovo Nature Park mooring buoys run €35–€65/night.",
+        "free_anchorage_eur": 0,
+        "free_anchorage_feasibility": "High",
+        "anchorage_notes": "Excellent protected anchorages on Šipan, Lopud (Šunj), Mljet (Okuklje/Saplunara), and Lastovo (Skrivena Luka).",
+        "base_nights_included": true,
+        "typical_away_nights_per_week": 5
+      },
+      "iconic_stops": [
+        {
+          "name": "ACI Marina Dubrovnik (Base)",
+          "lat": 42.671,
+          "lng": 18.127,
+          "type": "marina",
+          "night_mono_eur": 0,
+          "night_cat_eur": 0,
+          "data_confidence": "verified_statutory",
+          "note": "Home base nights included; extra Fri–Sat transit berths carry +30% ACI weekend surcharge."
+        },
+        {
+          "name": "Šipanska Luka (Elaphiti)",
+          "lat": 42.731,
+          "lng": 17.861,
+          "type": "buoy",
+          "night_mono_eur": 45,
+          "night_cat_eur": 65,
+          "data_confidence": "market_estimate",
+          "note": "Quiet buoy field & konoba waterfront moorings."
+        },
+        {
+          "name": "Polače / Pomena (Mljet NP)",
+          "lat": 42.785,
+          "lng": 17.376,
+          "type": "buoy",
+          "night_mono_eur": 40,
+          "night_cat_eur": 60,
+          "data_confidence": "market_estimate",
+          "note": "Protected bays right beside Mljet saltwater lakes; NP visitor fee applies."
+        },
+        {
+          "name": "ACI Marina Korčula",
+          "lat": 42.959,
+          "lng": 17.139,
+          "type": "marina",
+          "night_mono_eur": 157,
+          "night_cat_eur": 314,
+          "data_confidence": "verified_statutory",
+          "note": "Most expensive transit stop on southern route for catamarans."
+        },
+        {
+          "name": "Skrivena Luka (Lastovo)",
+          "lat": 42.735,
+          "lng": 16.89,
+          "type": "anchorage",
+          "night_mono_eur": 0,
+          "night_cat_eur": 0,
+          "data_confidence": "market_estimate",
+          "note": "Deep natural harbor; nature park ranger ticket applies (~€40–€55/boat)."
+        }
+      ],
+      "crew_and_staffing_eur": {
+        "data_confidence": "market_estimate",
+        "skipper_per_day_eur": 215,
+        "skipper_week_eur": 1505,
+        "skipper_meals_per_day_eur": 35,
+        "hostess_per_day_eur": 175,
+        "hostess_week_eur": 1225,
+        "hostess_meals_per_day_eur": 35,
+        "customary_tip_pct_on_crew": 10
+      },
+      "security_deposit_and_waiver_eur": {
+        "data_confidence": "market_estimate",
+        "refundable_deposit_monohull_eur": 2500,
+        "refundable_deposit_catamaran_eur": 4000,
+        "damage_waiver_nonrefundable_monohull_eur": 290,
+        "damage_waiver_nonrefundable_catamaran_eur": 430,
+        "reduced_refundable_excess_eur": 400
+      },
+      "fuel_and_provisioning_week_eur": {
+        "data_confidence": "market_estimate",
+        "fuel_monohull_week_eur": 160,
+        "fuel_catamaran_week_eur": 290,
+        "water_utilities_week_eur": 35,
+        "provisioning_per_person_week_eur": 200
+      },
+      "true_all_in_summary_example_eur": {
+        "scenario": "7d Peak Bareboat (Catamaran 42ft, 8 crew, Damage Waiver, 2 marina + 3 buoy nights, Mljet NP + tourist tax + fuel + transit log; excl. groceries)",
+        "advertised_base_eur": 8900,
+        "hidden_extras_total_eur": 2300,
+        "hidden_markup_pct": 25.8,
+        "true_all_in_eur": 11200,
+        "per_person_eur": 1400
+      }
+    },
+    {
+      "id": "greece-cyclades",
+      "slug": "greece-cyclades",
+      "name": "Greece — Cyclades (Athens Alimos / Paros / Milos)",
+      "short_name": "Greece (Cyclades)",
+      "country": "Greece",
+      "region": "Aegean Sea / Mediterranean",
+      "primary_base": "Alimos Marina (Kalamaki, Athens) / Lavrion / Paros",
+      "coordinates": {
+        "lat": 37.9114,
+        "lng": 23.7042
+      },
+      "sailing_profile": {
+        "difficulty": "Intermediate–Advanced (Meltemi)",
+        "wind_system": "Meltemi (strong dry Northerly wind, Force 5–7+ in Jul–Aug with 3–6 day blows)",
+        "typical_wind_knots": [
+          15,
+          26
+        ],
+        "peak_gust_knots": 38,
+        "license_required": "Mandatory valid skipper license (ICC / RYA Day Skipper) + official Co-Skipper declaration (second experienced crew member required by Greek Port Police).",
+        "best_months": [
+          "May",
+          "Jun",
+          "Sep",
+          "Oct"
+        ],
+        "peak_months": [
+          "Jul",
+          "Aug"
+        ],
+        "shoulder_months": [
+          "May",
+          "Jun",
+          "Sep"
+        ],
+        "low_months": [
+          "Apr",
+          "Oct"
+        ],
+        "monthly_season_matrix": {
+          "Jan": {
+            "tier": "off",
+            "multiplier": 0.45,
+            "avg_wind_kt": 18,
+            "rating_1_5": 1
+          },
+          "Feb": {
+            "tier": "off",
+            "multiplier": 0.45,
+            "avg_wind_kt": 18,
+            "rating_1_5": 1
+          },
+          "Mar": {
+            "tier": "off",
+            "multiplier": 0.5,
+            "avg_wind_kt": 17,
+            "rating_1_5": 2
+          },
+          "Apr": {
+            "tier": "low",
+            "multiplier": 0.55,
+            "avg_wind_kt": 15,
+            "rating_1_5": 3
+          },
+          "May": {
+            "tier": "shoulder",
+            "multiplier": 0.72,
+            "avg_wind_kt": 14,
+            "rating_1_5": 5
+          },
+          "Jun": {
+            "tier": "shoulder",
+            "multiplier": 0.85,
+            "avg_wind_kt": 18,
+            "rating_1_5": 5
+          },
+          "Jul": {
+            "tier": "peak",
+            "multiplier": 1,
+            "avg_wind_kt": 24,
+            "rating_1_5": 3
+          },
+          "Aug": {
+            "tier": "peak",
+            "multiplier": 1.08,
+            "avg_wind_kt": 26,
+            "rating_1_5": 3
+          },
+          "Sep": {
+            "tier": "shoulder",
+            "multiplier": 0.84,
+            "avg_wind_kt": 18,
+            "rating_1_5": 5
+          },
+          "Oct": {
+            "tier": "low",
+            "multiplier": 0.6,
+            "avg_wind_kt": 15,
+            "rating_1_5": 4
+          },
+          "Nov": {
+            "tier": "off",
+            "multiplier": 0.48,
+            "avg_wind_kt": 17,
+            "rating_1_5": 2
+          },
+          "Dec": {
+            "tier": "off",
+            "multiplier": 0.45,
+            "avg_wind_kt": 18,
+            "rating_1_5": 1
+          }
+        }
+      },
+      "weekly_base_charter_eur": {
+        "data_confidence": "market_estimate",
+        "monohull_40": {
+          "low": 1900,
+          "shoulder": 2950,
+          "peak": 4200,
+          "range_eur": [
+            1600,
+            5000
+          ]
+        },
+        "catamaran_42": {
+          "low": 3400,
+          "shoulder": 5600,
+          "peak": 8500,
+          "range_eur": [
+            2900,
+            10000
+          ]
+        }
+      },
+      "mandatory_base_extras": {
+        "transit_log_eur": {
+          "monohull_40": 240,
+          "catamaran_42": 320,
+          "range_eur": [
+            180,
+            380
+          ],
+          "includes": "End cleaning, bed linen & towels, cooking gas, Greek charter port clearance",
+          "data_confidence": "market_estimate"
+        },
+        "outboard_and_toys_eur": {
+          "outboard_included_in_pack": true,
+          "outboard_extra_eur": 80,
+          "sup_weekly_eur": 120,
+          "data_confidence": "market_estimate"
+        }
+      },
+      "statutory_taxes_and_permits": [
+        {
+          "id": "gr_etepai_cyclades",
+          "name": "Greek e-TEPAI Cruising Tax (AADE)",
+          "data_confidence": "verified_statutory",
+          "pricing_model": "per_boat_calendar_month",
+          "native_amount": "10.01–12.00m: €33/month flat; >12.00m: €8.00 × full LOA (m)/month (25% discount for professional Greek-flagged commercial charter boats >12m; billed per calendar month, no daily proration)",
+          "estimated_week_eur_monohull_6pax": 74,
+          "estimated_week_eur_catamaran_8pax": 77,
+          "payment_method": "Usually pre-paid annually/monthly by Greek commercial charter fleet (verify if bundled in base price or charged ~€33–€105 in extras); mandatory self-payment via AADE e-TEPAI for private/foreign yachts",
+          "official_portal_url": "https://www1.aade.gr/aadeapps2/etepai/",
+          "source_name": "Independent Authority for Public Revenue (AADE) — e-TEPAI Official Schedule",
+          "verified_date": "2026-12-25",
+          "notes": "Crucial trap: crossing from 12.00m (€33/mo) to 12.01m+ jumps to €8/m × full LOA (e.g., 12.3m = €98.40/mo standard, €73.80/mo with 25% commercial charter discount; 12.8m = €102.40/mo standard, €76.80/mo commercial). Non-payment fine €190–€1,100. Greek bareboat charters carry 24% standard VAT (vs 5.2%–13% on qualifying crewed charters under AADE POL 1156/1997) — verify VAT inclusion on quotes."
+        }
+      ],
+      "mooring_and_marina_rates_nightly_eur": {
+        "marina_data_confidence": "market_estimate",
+        "marina_peak_monohull_eur": 45,
+        "marina_peak_catamaran_eur": 75,
+        "marina_shoulder_monohull_eur": 35,
+        "marina_shoulder_catamaran_eur": 55,
+        "catamaran_surcharge_pct": 65,
+        "verified_marina_benchmarks": [
+          {
+            "marina": "Alimos Marina Athens (Transit 40–45ft)",
+            "monohull_eur": 45,
+            "catamaran_eur": 75,
+            "data_confidence": "market_estimate",
+            "source_url": "https://www.alimos-marina.gr/",
+            "notes": "First & last night included for Alimos-based fleets; transit rates €35–€50+ mono."
+          },
+          {
+            "marina": "Cyclades Municipal Town Quays (Paros, Syros, Milos, Sifnos, Kea)",
+            "monohull_eur": 18,
+            "catamaran_eur": 28,
+            "data_confidence": "market_estimate",
+            "source_url": "https://www.aade.gr/",
+            "notes": "Greek Municipal Port Funds (Dimotika Limenika Tameia) charge dramatically less than Croatia ACI (€10–€30/night + €5–€15 water/power card), but Mediterranean stern-to anchoring is tight in Meltemi."
+          }
+        ],
+        "buoy_data_confidence": "market_estimate",
+        "mooring_buoy_monohull_eur": 20,
+        "mooring_buoy_catamaran_eur": 30,
+        "buoy_notes": "Municipal quays replace buoy fields on most Cycladic islands (€10–€30/night); prepaid pillar cards required for shore water/electricity.",
+        "free_anchorage_eur": 0,
+        "free_anchorage_feasibility": "High",
+        "anchorage_notes": "South-facing lee bays (Kleftiko Milos, Kolona Kythnos, Naoussa/Despotiko) offer free anchoring, though Meltemi katabatic gusts demand generous anchor chain scope.",
+        "base_nights_included": true,
+        "typical_away_nights_per_week": 5
+      },
+      "iconic_stops": [
+        {
+          "name": "Alimos Marina (Athens Base)",
+          "lat": 37.911,
+          "lng": 23.704,
+          "type": "marina",
+          "night_mono_eur": 0,
+          "night_cat_eur": 0,
+          "data_confidence": "market_estimate",
+          "note": "Largest bareboat base in the Med; first & last night included."
+        },
+        {
+          "name": "Vourkari (Kea)",
+          "lat": 37.66,
+          "lng": 24.331,
+          "type": "quay",
+          "night_mono_eur": 20,
+          "night_cat_eur": 32,
+          "data_confidence": "market_estimate",
+          "note": "First-night Cycladic gateway; town quay stern-to anchoring."
+        },
+        {
+          "name": "Merichas / Kolona (Kythnos)",
+          "lat": 37.388,
+          "lng": 24.396,
+          "type": "anchorage",
+          "night_mono_eur": 0,
+          "night_cat_eur": 0,
+          "data_confidence": "market_estimate",
+          "note": "Iconic double-beach sandbar anchorage (free) or Merichas municipal quay (~€18)."
+        },
+        {
+          "name": "Parikia / Naoussa (Paros)",
+          "lat": 37.085,
+          "lng": 25.146,
+          "type": "quay",
+          "night_mono_eur": 25,
+          "night_cat_eur": 40,
+          "data_confidence": "market_estimate",
+          "note": "Busy hub; arrive before 14:00 in July–August for quay space."
+        },
+        {
+          "name": "Adamas / Kleftiko (Milos)",
+          "lat": 36.725,
+          "lng": 24.445,
+          "type": "quay",
+          "night_mono_eur": 22,
+          "night_cat_eur": 35,
+          "data_confidence": "market_estimate",
+          "note": "Sheltered volcanic caldera port; day-anchor at Kleftiko sea caves."
+        }
+      ],
+      "crew_and_staffing_eur": {
+        "data_confidence": "market_estimate",
+        "skipper_per_day_eur": 200,
+        "skipper_week_eur": 1400,
+        "skipper_meals_per_day_eur": 35,
+        "hostess_per_day_eur": 170,
+        "hostess_week_eur": 1190,
+        "hostess_meals_per_day_eur": 35,
+        "customary_tip_pct_on_crew": 10
+      },
+      "security_deposit_and_waiver_eur": {
+        "data_confidence": "market_estimate",
+        "refundable_deposit_monohull_eur": 2500,
+        "refundable_deposit_catamaran_eur": 3800,
+        "damage_waiver_nonrefundable_monohull_eur": 260,
+        "damage_waiver_nonrefundable_catamaran_eur": 390,
+        "reduced_refundable_excess_eur": 500
+      },
+      "fuel_and_provisioning_week_eur": {
+        "data_confidence": "market_estimate",
+        "fuel_monohull_week_eur": 210,
+        "fuel_catamaran_week_eur": 360,
+        "water_utilities_week_eur": 45,
+        "provisioning_per_person_week_eur": 175
+      },
+      "true_all_in_summary_example_eur": {
+        "scenario": "7d Peak Bareboat (Monohull 41ft, 6 crew, Damage Waiver, 3 municipal quays + 2 free anchorages, fuel + water + e-TEPAI + charter pack; excl. groceries)",
+        "advertised_base_eur": 4200,
+        "hidden_extras_total_eur": 883,
+        "hidden_markup_pct": 21,
+        "true_all_in_eur": 5083,
+        "per_person_eur": 847
+      }
+    },
+    {
+      "id": "greece-ionian",
+      "slug": "greece-ionian",
+      "name": "Greece — Ionian Islands (Lefkada / Corfu)",
+      "short_name": "Greece (Ionian)",
+      "country": "Greece",
+      "region": "Ionian Sea / Mediterranean",
+      "primary_base": "D-Marin Lefkas / Gouvia Marina (Corfu)",
+      "coordinates": {
+        "lat": 38.8295,
+        "lng": 20.7089
+      },
+      "sailing_profile": {
+        "difficulty": "Beginner / Family-Friendly",
+        "wind_system": "Gentle NW Maistros afternoon breeze (sheltered from Meltemi; calm mornings & glassy evenings)",
+        "typical_wind_knots": [
+          8,
+          16
+        ],
+        "peak_gust_knots": 22,
+        "license_required": "Valid skipper license (ICC / RYA Day Skipper) + Co-Skipper experience declaration.",
+        "best_months": [
+          "May",
+          "Jun",
+          "Sep",
+          "Oct"
+        ],
+        "peak_months": [
+          "Jul",
+          "Aug"
+        ],
+        "shoulder_months": [
+          "May",
+          "Jun",
+          "Sep"
+        ],
+        "low_months": [
+          "Apr",
+          "Oct"
+        ],
+        "monthly_season_matrix": {
+          "Jan": {
+            "tier": "off",
+            "multiplier": 0.45,
+            "avg_wind_kt": 13,
+            "rating_1_5": 1
+          },
+          "Feb": {
+            "tier": "off",
+            "multiplier": 0.45,
+            "avg_wind_kt": 13,
+            "rating_1_5": 1
+          },
+          "Mar": {
+            "tier": "off",
+            "multiplier": 0.5,
+            "avg_wind_kt": 12,
+            "rating_1_5": 2
+          },
+          "Apr": {
+            "tier": "low",
+            "multiplier": 0.55,
+            "avg_wind_kt": 11,
+            "rating_1_5": 3
+          },
+          "May": {
+            "tier": "shoulder",
+            "multiplier": 0.72,
+            "avg_wind_kt": 11,
+            "rating_1_5": 5
+          },
+          "Jun": {
+            "tier": "shoulder",
+            "multiplier": 0.85,
+            "avg_wind_kt": 12,
+            "rating_1_5": 5
+          },
+          "Jul": {
+            "tier": "peak",
+            "multiplier": 1,
+            "avg_wind_kt": 13,
+            "rating_1_5": 5
+          },
+          "Aug": {
+            "tier": "peak",
+            "multiplier": 1.08,
+            "avg_wind_kt": 13,
+            "rating_1_5": 5
+          },
+          "Sep": {
+            "tier": "shoulder",
+            "multiplier": 0.82,
+            "avg_wind_kt": 11,
+            "rating_1_5": 5
+          },
+          "Oct": {
+            "tier": "low",
+            "multiplier": 0.58,
+            "avg_wind_kt": 11,
+            "rating_1_5": 4
+          },
+          "Nov": {
+            "tier": "off",
+            "multiplier": 0.48,
+            "avg_wind_kt": 13,
+            "rating_1_5": 2
+          },
+          "Dec": {
+            "tier": "off",
+            "multiplier": 0.45,
+            "avg_wind_kt": 14,
+            "rating_1_5": 1
+          }
+        }
+      },
+      "weekly_base_charter_eur": {
+        "data_confidence": "market_estimate",
+        "monohull_40": {
+          "low": 1800,
+          "shoulder": 2850,
+          "peak": 4050,
+          "range_eur": [
+            1550,
+            4800
+          ]
+        },
+        "catamaran_42": {
+          "low": 3300,
+          "shoulder": 5400,
+          "peak": 8100,
+          "range_eur": [
+            2800,
+            9600
+          ]
+        }
+      },
+      "mandatory_base_extras": {
+        "transit_log_eur": {
+          "monohull_40": 230,
+          "catamaran_42": 310,
+          "range_eur": [
+            180,
+            360
+          ],
+          "includes": "Final cleaning, bed linen & towels, cooking gas, base clearance",
+          "data_confidence": "market_estimate"
+        },
+        "outboard_and_toys_eur": {
+          "outboard_included_in_pack": true,
+          "outboard_extra_eur": 80,
+          "sup_weekly_eur": 120,
+          "data_confidence": "market_estimate"
+        }
+      },
+      "statutory_taxes_and_permits": [
+        {
+          "id": "gr_etepai_ionian",
+          "name": "Greek e-TEPAI Cruising Tax (AADE)",
+          "data_confidence": "verified_statutory",
+          "pricing_model": "per_boat_calendar_month",
+          "native_amount": "10.01–12.00m: €33/month flat; >12.00m: €8.00 × full LOA (m)/month (25% commercial charter discount available)",
+          "estimated_week_eur_monohull_6pax": 74,
+          "estimated_week_eur_catamaran_8pax": 77,
+          "payment_method": "Usually held by Greek commercial charter operator; verify contract inclusion",
+          "official_portal_url": "https://www1.aade.gr/aadeapps2/etepai/",
+          "source_name": "Independent Authority for Public Revenue (AADE) — e-TEPAI Official Schedule",
+          "verified_date": "2026-12-25",
+          "notes": "Identical nationwide Greek cruising tax framework as Cyclades & Saronic. Greek bareboat charters carry 24% standard VAT (vs reduced crewed transport VAT under AADE POL 1156/1997); confirm VAT-inclusive charter pricing."
+        }
+      ],
+      "mooring_and_marina_rates_nightly_eur": {
+        "marina_data_confidence": "market_estimate",
+        "marina_peak_monohull_eur": 65,
+        "marina_peak_catamaran_eur": 110,
+        "marina_shoulder_monohull_eur": 48,
+        "marina_shoulder_catamaran_eur": 80,
+        "catamaran_surcharge_pct": 70,
+        "verified_marina_benchmarks": [
+          {
+            "marina": "D-Marin Lefkas (Transit 40–45ft peak)",
+            "monohull_eur": 70,
+            "catamaran_eur": 115,
+            "data_confidence": "market_estimate",
+            "source_url": "https://www.d-marin.com/",
+            "notes": "Home base nights included in charter; private D-Marin transit fees apply only if returning mid-week."
+          },
+          {
+            "marina": "Ionian Village Quays & Taverna Pontoons (Meganisi, Kalamos, Ithaca, Fiskardo)",
+            "monohull_eur": 12,
+            "catamaran_eur": 20,
+            "data_confidence": "market_estimate",
+            "source_url": "https://www.aade.gr/",
+            "notes": "Lowest harbour costs in Europe: €0–€15 at village quays & taverna jetties (free with dinner), up to €20–€30 at Fiskardo."
+          }
+        ],
+        "buoy_data_confidence": "market_estimate",
+        "mooring_buoy_monohull_eur": 15,
+        "mooring_buoy_catamaran_eur": 22,
+        "buoy_notes": "Most Ionian nights use village quays (€0–€25) or free stern-to-shore long-line anchorages in Meganisi & Ithaca.",
+        "free_anchorage_eur": 0,
+        "free_anchorage_feasibility": "High",
+        "anchorage_notes": "Flat seas and tree-lined coves make free anchoring effortless even for first-time bareboat families.",
+        "base_nights_included": true,
+        "typical_away_nights_per_week": 5
+      },
+      "iconic_stops": [
+        {
+          "name": "D-Marin Lefkas (Base)",
+          "lat": 38.829,
+          "lng": 20.71,
+          "type": "marina",
+          "night_mono_eur": 0,
+          "night_cat_eur": 0,
+          "data_confidence": "market_estimate",
+          "note": "Connected to mainland by swing bridge; 20 min from Preveza (PVK) airport."
+        },
+        {
+          "name": "Vathy / Abelike Bay (Meganisi)",
+          "lat": 38.662,
+          "lng": 20.785,
+          "type": "quay",
+          "night_mono_eur": 15,
+          "night_cat_eur": 25,
+          "data_confidence": "market_estimate",
+          "note": "Free taverna lazy-lines (with dinner) or deep sheltered coves."
+        },
+        {
+          "name": "Kalamos Port",
+          "lat": 38.622,
+          "lng": 20.931,
+          "type": "quay",
+          "night_mono_eur": 0,
+          "night_cat_eur": 0,
+          "data_confidence": "market_estimate",
+          "note": "Classic free village quay assisted by George's taverna."
+        },
+        {
+          "name": "Kioni / Vathy (Ithaca)",
+          "lat": 38.448,
+          "lng": 20.691,
+          "type": "quay",
+          "night_mono_eur": 15,
+          "night_cat_eur": 24,
+          "data_confidence": "market_estimate",
+          "note": "Picturesque horseshoe village bay; minimal municipal fee."
+        },
+        {
+          "name": "Fiskardo (Kefalonia)",
+          "lat": 38.46,
+          "lng": 20.578,
+          "type": "quay",
+          "night_mono_eur": 22,
+          "night_cat_eur": 32,
+          "data_confidence": "market_estimate",
+          "note": "Venetian harbour; arrive by 13:30 in high season."
+        }
+      ],
+      "crew_and_staffing_eur": {
+        "data_confidence": "market_estimate",
+        "skipper_per_day_eur": 195,
+        "skipper_week_eur": 1365,
+        "skipper_meals_per_day_eur": 32,
+        "hostess_per_day_eur": 165,
+        "hostess_week_eur": 1155,
+        "hostess_meals_per_day_eur": 32,
+        "customary_tip_pct_on_crew": 10
+      },
+      "security_deposit_and_waiver_eur": {
+        "data_confidence": "market_estimate",
+        "refundable_deposit_monohull_eur": 2400,
+        "refundable_deposit_catamaran_eur": 3600,
+        "damage_waiver_nonrefundable_monohull_eur": 250,
+        "damage_waiver_nonrefundable_catamaran_eur": 380,
+        "reduced_refundable_excess_eur": 450
+      },
+      "fuel_and_provisioning_week_eur": {
+        "data_confidence": "market_estimate",
+        "fuel_monohull_week_eur": 145,
+        "fuel_catamaran_week_eur": 250,
+        "water_utilities_week_eur": 30,
+        "provisioning_per_person_week_eur": 165
+      },
+      "true_all_in_summary_example_eur": {
+        "scenario": "7d Peak Bareboat (Catamaran 42ft, 8 crew, Damage Waiver, 3 village quays + 2 free anchorages, fuel + water + e-TEPAI + charter pack; excl. groceries)",
+        "advertised_base_eur": 8100,
+        "hidden_extras_total_eur": 1113,
+        "hidden_markup_pct": 13.7,
+        "true_all_in_eur": 9213,
+        "per_person_eur": 1152
+      }
+    },
+    {
+      "id": "greece-saronic",
+      "slug": "greece-saronic",
+      "name": "Greece — Saronic Gulf (Athens Alimos / Hydra / Poros)",
+      "short_name": "Greece (Saronic)",
+      "country": "Greece",
+      "region": "Saronic & Argolic Gulf / Mediterranean",
+      "primary_base": "Alimos Marina (Athens)",
+      "coordinates": {
+        "lat": 37.503,
+        "lng": 23.455
+      },
+      "sailing_profile": {
+        "difficulty": "Beginner–Intermediate",
+        "wind_system": "Moderated NE/S sea breezes (sheltered from full Cycladic Meltemi swell; easy 15–25 NM hops)",
+        "typical_wind_knots": [
+          10,
+          18
+        ],
+        "peak_gust_knots": 25,
+        "license_required": "Valid skipper license (ICC / RYA Day Skipper) + Co-Skipper experience declaration.",
+        "best_months": [
+          "Apr",
+          "May",
+          "Jun",
+          "Sep",
+          "Oct",
+          "Nov"
+        ],
+        "peak_months": [
+          "Jul",
+          "Aug"
+        ],
+        "shoulder_months": [
+          "May",
+          "Jun",
+          "Sep",
+          "Oct"
+        ],
+        "low_months": [
+          "Apr",
+          "Nov"
+        ],
+        "monthly_season_matrix": {
+          "Jan": {
+            "tier": "off",
+            "multiplier": 0.45,
+            "avg_wind_kt": 14,
+            "rating_1_5": 2
+          },
+          "Feb": {
+            "tier": "off",
+            "multiplier": 0.45,
+            "avg_wind_kt": 14,
+            "rating_1_5": 2
+          },
+          "Mar": {
+            "tier": "off",
+            "multiplier": 0.5,
+            "avg_wind_kt": 13,
+            "rating_1_5": 3
+          },
+          "Apr": {
+            "tier": "low",
+            "multiplier": 0.56,
+            "avg_wind_kt": 12,
+            "rating_1_5": 4
+          },
+          "May": {
+            "tier": "shoulder",
+            "multiplier": 0.72,
+            "avg_wind_kt": 12,
+            "rating_1_5": 5
+          },
+          "Jun": {
+            "tier": "shoulder",
+            "multiplier": 0.84,
+            "avg_wind_kt": 14,
+            "rating_1_5": 5
+          },
+          "Jul": {
+            "tier": "peak",
+            "multiplier": 1,
+            "avg_wind_kt": 16,
+            "rating_1_5": 4
+          },
+          "Aug": {
+            "tier": "peak",
+            "multiplier": 1.06,
+            "avg_wind_kt": 16,
+            "rating_1_5": 4
+          },
+          "Sep": {
+            "tier": "shoulder",
+            "multiplier": 0.84,
+            "avg_wind_kt": 14,
+            "rating_1_5": 5
+          },
+          "Oct": {
+            "tier": "shoulder",
+            "multiplier": 0.65,
+            "avg_wind_kt": 12,
+            "rating_1_5": 5
+          },
+          "Nov": {
+            "tier": "low",
+            "multiplier": 0.52,
+            "avg_wind_kt": 13,
+            "rating_1_5": 3
+          },
+          "Dec": {
+            "tier": "off",
+            "multiplier": 0.45,
+            "avg_wind_kt": 14,
+            "rating_1_5": 2
+          }
+        }
+      },
+      "weekly_base_charter_eur": {
+        "data_confidence": "market_estimate",
+        "monohull_40": {
+          "low": 1850,
+          "shoulder": 2900,
+          "peak": 4100,
+          "range_eur": [
+            1550,
+            4900
+          ]
+        },
+        "catamaran_42": {
+          "low": 3350,
+          "shoulder": 5500,
+          "peak": 8300,
+          "range_eur": [
+            2850,
+            9800
+          ]
+        }
+      },
+      "mandatory_base_extras": {
+        "transit_log_eur": {
+          "monohull_40": 235,
+          "catamaran_42": 315,
+          "range_eur": [
+            180,
+            370
+          ],
+          "includes": "Final cleaning, bed linen & towels, cooking gas, base paperwork",
+          "data_confidence": "market_estimate"
+        },
+        "outboard_and_toys_eur": {
+          "outboard_included_in_pack": true,
+          "outboard_extra_eur": 80,
+          "sup_weekly_eur": 120,
+          "data_confidence": "market_estimate"
+        }
+      },
+      "statutory_taxes_and_permits": [
+        {
+          "id": "gr_etepai_saronic",
+          "name": "Greek e-TEPAI Cruising Tax (AADE)",
+          "data_confidence": "verified_statutory",
+          "pricing_model": "per_boat_calendar_month",
+          "native_amount": "10.01–12.00m: €33/month flat; >12.00m: €8.00 × full LOA (m)/month (25% commercial charter discount available)",
+          "estimated_week_eur_monohull_6pax": 74,
+          "estimated_week_eur_catamaran_8pax": 77,
+          "payment_method": "Usually held by Greek commercial charter fleet; verify contract inclusion",
+          "official_portal_url": "https://www1.aade.gr/aadeapps2/etepai/",
+          "source_name": "Independent Authority for Public Revenue (AADE) — e-TEPAI Official Schedule",
+          "verified_date": "2026-12-25",
+          "notes": "Same AADE e-TEPAI statutory schedule as Cyclades & Ionian. Bareboat contracts carry 24% Greek VAT (crewed charters may qualify for reduced 5.2%–13% transport VAT)."
+        }
+      ],
+      "mooring_and_marina_rates_nightly_eur": {
+        "marina_data_confidence": "market_estimate",
+        "marina_peak_monohull_eur": 45,
+        "marina_peak_catamaran_eur": 75,
+        "marina_shoulder_monohull_eur": 35,
+        "marina_shoulder_catamaran_eur": 55,
+        "catamaran_surcharge_pct": 65,
+        "verified_marina_benchmarks": [
+          {
+            "marina": "Poros / Hydra / Aegina Municipal Town Quays",
+            "monohull_eur": 20,
+            "catamaran_eur": 30,
+            "data_confidence": "market_estimate",
+            "source_url": "https://www.alimos-marina.gr/",
+            "notes": "Municipal quays cost €12–€30/night + prepaid electricity/water card (€5–€12). Hydra port fills by 13:00 in summer (many anchor in Mandraki or Dokos instead)."
+          }
+        ],
+        "buoy_data_confidence": "market_estimate",
+        "mooring_buoy_monohull_eur": 18,
+        "mooring_buoy_catamaran_eur": 26,
+        "buoy_notes": "Mostly municipal quays (€12–€30) and free bays (Dokos, Perdika, Russian Bay Poros).",
+        "free_anchorage_eur": 0,
+        "free_anchorage_feasibility": "High",
+        "anchorage_notes": "Skintos Bay (Dokos) and Russian Bay (Poros) are classic free-anchoring highlights.",
+        "base_nights_included": true,
+        "typical_away_nights_per_week": 5
+      },
+      "iconic_stops": [
+        {
+          "name": "Alimos Marina (Athens Base)",
+          "lat": 37.911,
+          "lng": 23.704,
+          "type": "marina",
+          "night_mono_eur": 0,
+          "night_cat_eur": 0,
+          "data_confidence": "market_estimate",
+          "note": "40 min from ATH international airport; shortest transfer in Greece."
+        },
+        {
+          "name": "Aegina / Perdika",
+          "lat": 37.691,
+          "lng": 23.452,
+          "type": "quay",
+          "night_mono_eur": 15,
+          "night_cat_eur": 24,
+          "data_confidence": "market_estimate",
+          "note": "Easy 18 NM day-one sail from Athens."
+        },
+        {
+          "name": "Poros Town Quay",
+          "lat": 37.499,
+          "lng": 23.455,
+          "type": "quay",
+          "night_mono_eur": 22,
+          "night_cat_eur": 34,
+          "data_confidence": "market_estimate",
+          "note": "Protected narrow channel; good water/power hookups."
+        },
+        {
+          "name": "Hydra / Dokos",
+          "lat": 37.35,
+          "lng": 23.466,
+          "type": "anchorage",
+          "night_mono_eur": 0,
+          "night_cat_eur": 0,
+          "data_confidence": "market_estimate",
+          "note": "Hydra harbour is famously tiny (~€25 quay, 3-deep rafting); Dokos Bay is calm & free."
+        },
+        {
+          "name": "Spetses / Ermioni",
+          "lat": 37.265,
+          "lng": 23.155,
+          "type": "quay",
+          "night_mono_eur": 20,
+          "night_cat_eur": 30,
+          "data_confidence": "market_estimate",
+          "note": "Car-free cosmopolitan island; easy mooring at Ermioni mainland quay."
+        }
+      ],
+      "crew_and_staffing_eur": {
+        "data_confidence": "market_estimate",
+        "skipper_per_day_eur": 200,
+        "skipper_week_eur": 1400,
+        "skipper_meals_per_day_eur": 35,
+        "hostess_per_day_eur": 170,
+        "hostess_week_eur": 1190,
+        "hostess_meals_per_day_eur": 35,
+        "customary_tip_pct_on_crew": 10
+      },
+      "security_deposit_and_waiver_eur": {
+        "data_confidence": "market_estimate",
+        "refundable_deposit_monohull_eur": 2500,
+        "refundable_deposit_catamaran_eur": 3800,
+        "damage_waiver_nonrefundable_monohull_eur": 255,
+        "damage_waiver_nonrefundable_catamaran_eur": 385,
+        "reduced_refundable_excess_eur": 450
+      },
+      "fuel_and_provisioning_week_eur": {
+        "data_confidence": "market_estimate",
+        "fuel_monohull_week_eur": 150,
+        "fuel_catamaran_week_eur": 265,
+        "water_utilities_week_eur": 35,
+        "provisioning_per_person_week_eur": 170
+      },
+      "true_all_in_summary_example_eur": {
+        "scenario": "7d Shoulder Bareboat (Monohull 41ft, 6 crew, Damage Waiver, 3 town quays + 2 free anchorages, fuel + water + e-TEPAI + charter pack; excl. groceries)",
+        "advertised_base_eur": 2900,
+        "hidden_extras_total_eur": 808,
+        "hidden_markup_pct": 27.9,
+        "true_all_in_eur": 3708,
+        "per_person_eur": 618
+      }
+    },
+    {
+      "id": "bvi-tortola",
+      "slug": "bvi-tortola",
+      "name": "British Virgin Islands (Tortola)",
+      "short_name": "BVI (Tortola)",
+      "country": "British Virgin Islands",
+      "region": "Caribbean",
+      "primary_base": "Road Town / Nanny Cay / Wickhams Cay (Tortola)",
+      "coordinates": {
+        "lat": 18.4207,
+        "lng": -64.6199
+      },
+      "sailing_profile": {
+        "difficulty": "Beginner / Line-of-Sight Paradise",
+        "wind_system": "Steady E/NE Trade Winds (10–20 kt; 'Christmas Winds' 20–25 kt Dec–Feb); hurricane risk Aug–Oct",
+        "typical_wind_knots": [
+          12,
+          20
+        ],
+        "peak_gust_knots": 28,
+        "license_required": "No formal ICC/RYA license legally required for BVI bareboats — fleets approve a Sailing Résumé (ASA 104 / equivalent experience) or require a 1-day checkout skipper ($300–$350/day).",
+        "best_months": [
+          "Nov",
+          "Dec",
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May"
+        ],
+        "peak_months": [
+          "Dec",
+          "Jan",
+          "Feb",
+          "Mar"
+        ],
+        "shoulder_months": [
+          "Nov",
+          "Apr",
+          "May",
+          "Jun"
+        ],
+        "low_months": [
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct"
+        ],
+        "monthly_season_matrix": {
+          "Jan": {
+            "tier": "peak",
+            "multiplier": 1,
+            "avg_wind_kt": 19,
+            "rating_1_5": 5
+          },
+          "Feb": {
+            "tier": "peak",
+            "multiplier": 1.04,
+            "avg_wind_kt": 18,
+            "rating_1_5": 5
+          },
+          "Mar": {
+            "tier": "peak",
+            "multiplier": 1.06,
+            "avg_wind_kt": 17,
+            "rating_1_5": 5
+          },
+          "Apr": {
+            "tier": "shoulder",
+            "multiplier": 0.9,
+            "avg_wind_kt": 15,
+            "rating_1_5": 5
+          },
+          "May": {
+            "tier": "shoulder",
+            "multiplier": 0.78,
+            "avg_wind_kt": 14,
+            "rating_1_5": 5
+          },
+          "Jun": {
+            "tier": "shoulder",
+            "multiplier": 0.72,
+            "avg_wind_kt": 15,
+            "rating_1_5": 4
+          },
+          "Jul": {
+            "tier": "low",
+            "multiplier": 0.65,
+            "avg_wind_kt": 15,
+            "rating_1_5": 4
+          },
+          "Aug": {
+            "tier": "low",
+            "multiplier": 0.55,
+            "avg_wind_kt": 14,
+            "rating_1_5": 2
+          },
+          "Sep": {
+            "tier": "off",
+            "multiplier": 0.5,
+            "avg_wind_kt": 13,
+            "rating_1_5": 1
+          },
+          "Oct": {
+            "tier": "low",
+            "multiplier": 0.55,
+            "avg_wind_kt": 13,
+            "rating_1_5": 2
+          },
+          "Nov": {
+            "tier": "shoulder",
+            "multiplier": 0.8,
+            "avg_wind_kt": 15,
+            "rating_1_5": 4
+          },
+          "Dec": {
+            "tier": "peak",
+            "multiplier": 1.12,
+            "avg_wind_kt": 19,
+            "rating_1_5": 5
+          }
+        }
+      },
+      "weekly_base_charter_eur": {
+        "data_confidence": "market_estimate",
+        "monohull_40": {
+          "low": 3600,
+          "shoulder": 5300,
+          "peak": 7600,
+          "range_eur": [
+            3050,
+            8800
+          ]
+        },
+        "catamaran_42": {
+          "low": 5900,
+          "shoulder": 8600,
+          "peak": 11500,
+          "range_eur": [
+            5100,
+            13400
+          ]
+        }
+      },
+      "mandatory_base_extras": {
+        "transit_log_eur": {
+          "monohull_40": 185,
+          "catamaran_42": 260,
+          "range_eur": [
+            140,
+            350
+          ],
+          "includes": "Turnaround prep, chart briefing, linen, cooking gas, VISAR voluntary search-and-rescue contribution",
+          "data_confidence": "market_estimate"
+        },
+        "outboard_and_toys_eur": {
+          "outboard_included_in_pack": true,
+          "outboard_extra_eur": 0,
+          "sup_weekly_eur": 150,
+          "data_confidence": "market_estimate"
+        }
+      },
+      "statutory_taxes_and_permits": [
+        {
+          "id": "bvi_cruising_permit",
+          "name": "BVI Government Cruising Permit (Home-Based Charter)",
+          "data_confidence": "verified_statutory",
+          "pricing_model": "per_person_per_day",
+          "native_amount": "$4.00 USD/person/day for BVI-based charter yachts ($16.00 USD/person/day for foreign/USVI-based yachts)",
+          "estimated_week_eur_monohull_6pax": 156,
+          "estimated_week_eur_catamaran_8pax": 207,
+          "payment_method": "Collected automatically on charter invoice by Tortola operator and remitted to BVI Customs",
+          "official_portal_url": "https://www.bvitourism.com/",
+          "source_name": "BVI Customs & Commercial Recreational Vessels Regulations",
+          "verified_date": "2026-12-25",
+          "notes": "Applies to every person on crew manifest including children. Starting in USVI and crossing into BVI quadruples the cruising tax to $16/pax/day plus foreign commercial licensing."
+        },
+        {
+          "id": "bvi_npt_marine_permit",
+          "name": "BVI National Parks Trust (NPT) Marine Conservation Permit",
+          "data_confidence": "verified_statutory",
+          "pricing_model": "flat_per_boat_week",
+          "native_amount": "$160 USD/week (covers up to 8 guests + land entry to The Baths & Devil's Bay; +$10 USD/extra guest/week)",
+          "estimated_week_eur_monohull_6pax": 148,
+          "estimated_week_eur_catamaran_8pax": 148,
+          "payment_method": "Collected by Tortola charter base or BVI National Parks Trust before departure",
+          "official_portal_url": "https://www.bvinpt.org/",
+          "source_name": "National Parks Trust of the Virgin Islands (NPTVI)",
+          "verified_date": "2026-12-25",
+          "notes": "Required to pick up NPT day-use mooring balls at The Baths, The Indians, The Caves (Norman Island), Monkey Point, and RMS Rhone. Covers general land entry (updated to $10 adult / $5 child) at The Baths & Devil's Bay for up to 8 guests (+$10/extra guest/wk). Most Tortola fleets also collect a ~$5/person voluntary VISAR rescue donation."
+        },
+        {
+          "id": "bvi_env_levy",
+          "name": "BVI Environmental & Tourism Levy",
+          "data_confidence": "verified_statutory",
+          "pricing_model": "per_person_entry",
+          "native_amount": "$10.00 USD/visitor upon arrival (plus $20 USD sea departure tax if departing via ferry to St. Thomas)",
+          "estimated_week_eur_monohull_6pax": 56,
+          "estimated_week_eur_catamaran_8pax": 74,
+          "payment_method": "Paid at airport/ferry port of entry",
+          "official_portal_url": "https://www.bvitourism.com/",
+          "source_name": "Government of the Virgin Islands — Entry & Environmental Levy",
+          "verified_date": "2026-12-25",
+          "notes": "Excluded from charter quotes; air departure taxes are bundled in airline tickets while USVI ferry departures add $20/pax cash/card."
+        }
+      ],
+      "mooring_and_marina_rates_nightly_eur": {
+        "marina_data_confidence": "market_estimate",
+        "marina_peak_monohull_eur": 125,
+        "marina_peak_catamaran_eur": 185,
+        "marina_shoulder_monohull_eur": 100,
+        "marina_shoulder_catamaran_eur": 150,
+        "catamaran_surcharge_pct": 50,
+        "verified_marina_benchmarks": [
+          {
+            "marina": "BVI Overnight Mooring Balls (FCFS $40–$50 vs BoatyBall Reservable $70)",
+            "monohull_eur": 46,
+            "catamaran_eur": 46,
+            "data_confidence": "verified_statutory",
+            "source_url": "https://www.boatyball.com/",
+            "notes": "Mooring balls dominate BVI cruising (same price monohull or catamaran!): $40–$50 USD (~€37–€46) FCFS, $70 USD (~€65) reserved via BoatyBall app at 07:00 AST."
+          },
+          {
+            "marina": "Leverick Bay / Virgin Gorda Yacht Harbour / Bitter End Slips",
+            "monohull_eur": 125,
+            "catamaran_eur": 185,
+            "data_confidence": "market_estimate",
+            "source_url": "https://www.sunsail.com/",
+            "notes": "Priced per foot ($2.50–$4.50/ft + shore power/water); most crews only take 1 slip mid-week for ice/water/laundry."
+          }
+        ],
+        "buoy_data_confidence": "verified_statutory",
+        "mooring_buoy_monohull_eur": 46,
+        "mooring_buoy_catamaran_eur": 46,
+        "buoy_notes": "Zero catamaran surcharge on BVI mooring balls! Budget $50 USD (€46) FCFS or $70 USD (€65) BoatyBall online reservation.",
+        "free_anchorage_eur": 0,
+        "free_anchorage_feasibility": "Moderate",
+        "anchorage_notes": "Free anchoring allowed in designated sand patches (e.g., Benures Bay, White Bay outer, Anegada), but most iconic coves are crowded with mooring fields and coral protection zones.",
+        "base_nights_included": true,
+        "typical_away_nights_per_week": 6
+      },
+      "iconic_stops": [
+        {
+          "name": "Road Town / Nanny Cay (Base)",
+          "lat": 18.404,
+          "lng": -64.633,
+          "type": "marina",
+          "night_mono_eur": 0,
+          "night_cat_eur": 0,
+          "data_confidence": "market_estimate",
+          "note": "Primary Moorings/Sunsail/Dream Yacht charter bases."
+        },
+        {
+          "name": "The Bight (Norman Island)",
+          "lat": 18.318,
+          "lng": -64.618,
+          "type": "buoy",
+          "night_mono_eur": 46,
+          "night_cat_eur": 46,
+          "data_confidence": "verified_statutory",
+          "note": "Pirates Bight & Willy T; BoatyBall ($70) & FCFS ($40–$50) balls."
+        },
+        {
+          "name": "North Sound (Virgin Gorda)",
+          "lat": 18.503,
+          "lng": -64.364,
+          "type": "buoy",
+          "night_mono_eur": 46,
+          "night_cat_eur": 65,
+          "data_confidence": "verified_statutory",
+          "note": "Saba Rock, Bitter End & Leverick Bay; BoatyBall reservations open 07:00 daily."
+        },
+        {
+          "name": "Setting Point (Anegada)",
+          "lat": 18.722,
+          "lng": -64.383,
+          "type": "buoy",
+          "night_mono_eur": 46,
+          "night_cat_eur": 46,
+          "data_confidence": "market_estimate",
+          "note": "Flat coral atoll famous for lobster dinners; easy sand anchoring also available."
+        },
+        {
+          "name": "Great Harbour / White Bay (Jost Van Dyke)",
+          "lat": 18.442,
+          "lng": -64.75,
+          "type": "buoy",
+          "night_mono_eur": 46,
+          "night_cat_eur": 65,
+          "data_confidence": "verified_statutory",
+          "note": "Foxy's & Soggy Dollar Bar; high mooring demand."
+        }
+      ],
+      "crew_and_staffing_eur": {
+        "data_confidence": "market_estimate",
+        "skipper_per_day_eur": 295,
+        "skipper_week_eur": 2065,
+        "skipper_meals_per_day_eur": 45,
+        "hostess_per_day_eur": 240,
+        "hostess_week_eur": 1680,
+        "hostess_meals_per_day_eur": 45,
+        "customary_tip_pct_on_crew": 15
+      },
+      "security_deposit_and_waiver_eur": {
+        "data_confidence": "market_estimate",
+        "refundable_deposit_monohull_eur": 5500,
+        "refundable_deposit_catamaran_eur": 7800,
+        "damage_waiver_nonrefundable_monohull_eur": 390,
+        "damage_waiver_nonrefundable_catamaran_eur": 580,
+        "reduced_refundable_excess_eur": 900
+      },
+      "fuel_and_provisioning_week_eur": {
+        "data_confidence": "market_estimate",
+        "fuel_monohull_week_eur": 75,
+        "fuel_catamaran_week_eur": 155,
+        "water_utilities_week_eur": 35,
+        "provisioning_per_person_week_eur": 300
+      },
+      "true_all_in_summary_example_eur": {
+        "scenario": "7d Peak Bareboat (Catamaran 42ft, 8 crew, Damage Waiver, 5 mooring balls + 1 marina slip, BVI cruising permit + NPT permit + Env levy + fuel + turnaround; excl. groceries)",
+        "advertised_base_eur": 11500,
+        "hidden_extras_total_eur": 1874,
+        "hidden_markup_pct": 16.3,
+        "true_all_in_eur": 13374,
+        "per_person_eur": 1672
+      }
+    },
+    {
+      "id": "sardinia-corsica",
+      "slug": "sardinia-corsica",
+      "name": "Sardinia & Southern Corsica (Olbia / Portisco / Bonifacio)",
+      "short_name": "Sardinia & Corsica",
+      "country": "Italy / France",
+      "region": "Tyrrhenian Sea / Strait of Bonifacio",
+      "primary_base": "Marina di Portisco / Olbia / Cannigione",
+      "coordinates": {
+        "lat": 41.0345,
+        "lng": 9.5248
+      },
+      "sailing_profile": {
+        "difficulty": "Intermediate (Strait of Bonifacio Venturi)",
+        "wind_system": "NW Mistral funneling through Strait of Bonifacio (+5–10 kt acceleration) & SE Scirocco",
+        "typical_wind_knots": [
+          12,
+          22
+        ],
+        "peak_gust_knots": 34,
+        "license_required": "Mandatory valid skipper license (ICC / RYA Day Skipper) + VHF certificate.",
+        "best_months": [
+          "May",
+          "Jun",
+          "Sep",
+          "Oct"
+        ],
+        "peak_months": [
+          "Jul",
+          "Aug"
+        ],
+        "shoulder_months": [
+          "May",
+          "Jun",
+          "Sep"
+        ],
+        "low_months": [
+          "Apr",
+          "Oct"
+        ],
+        "monthly_season_matrix": {
+          "Jan": {
+            "tier": "off",
+            "multiplier": 0.45,
+            "avg_wind_kt": 17,
+            "rating_1_5": 1
+          },
+          "Feb": {
+            "tier": "off",
+            "multiplier": 0.45,
+            "avg_wind_kt": 17,
+            "rating_1_5": 1
+          },
+          "Mar": {
+            "tier": "off",
+            "multiplier": 0.5,
+            "avg_wind_kt": 16,
+            "rating_1_5": 2
+          },
+          "Apr": {
+            "tier": "low",
+            "multiplier": 0.56,
+            "avg_wind_kt": 14,
+            "rating_1_5": 3
+          },
+          "May": {
+            "tier": "shoulder",
+            "multiplier": 0.72,
+            "avg_wind_kt": 13,
+            "rating_1_5": 5
+          },
+          "Jun": {
+            "tier": "shoulder",
+            "multiplier": 0.85,
+            "avg_wind_kt": 14,
+            "rating_1_5": 5
+          },
+          "Jul": {
+            "tier": "peak",
+            "multiplier": 1,
+            "avg_wind_kt": 15,
+            "rating_1_5": 4
+          },
+          "Aug": {
+            "tier": "peak",
+            "multiplier": 1.12,
+            "avg_wind_kt": 15,
+            "rating_1_5": 3
+          },
+          "Sep": {
+            "tier": "shoulder",
+            "multiplier": 0.8,
+            "avg_wind_kt": 14,
+            "rating_1_5": 5
+          },
+          "Oct": {
+            "tier": "low",
+            "multiplier": 0.58,
+            "avg_wind_kt": 14,
+            "rating_1_5": 4
+          },
+          "Nov": {
+            "tier": "off",
+            "multiplier": 0.48,
+            "avg_wind_kt": 16,
+            "rating_1_5": 2
+          },
+          "Dec": {
+            "tier": "off",
+            "multiplier": 0.45,
+            "avg_wind_kt": 17,
+            "rating_1_5": 1
+          }
+        }
+      },
+      "weekly_base_charter_eur": {
+        "data_confidence": "market_estimate",
+        "monohull_40": {
+          "low": 2200,
+          "shoulder": 3350,
+          "peak": 4800,
+          "range_eur": [
+            1850,
+            5600
+          ]
+        },
+        "catamaran_42": {
+          "low": 3900,
+          "shoulder": 6400,
+          "peak": 9800,
+          "range_eur": [
+            3200,
+            11800
+          ]
+        }
+      },
+      "mandatory_base_extras": {
+        "transit_log_eur": {
+          "monohull_40": 320,
+          "catamaran_42": 430,
+          "range_eur": [
+            260,
+            520
+          ],
+          "includes": "Final cleaning, bed linen & towels, cooking gas, base check-in/out",
+          "data_confidence": "market_estimate"
+        },
+        "outboard_and_toys_eur": {
+          "outboard_included_in_pack": false,
+          "outboard_extra_eur": 120,
+          "sup_weekly_eur": 130,
+          "data_confidence": "market_estimate"
+        }
+      },
+      "statutory_taxes_and_permits": [
+        {
+          "id": "it_la_maddalena_permit",
+          "name": "La Maddalena Archipelago National Park Navigation Permit",
+          "data_confidence": "verified_statutory",
+          "pricing_model": "per_boat_week_loa",
+          "native_amount": "Scaled by LOA (approx. €70–€140/week for 12–14m); 40% statutory discount for sailboats + 5% PagoPA online discount; +40% fine if purchased on-site from park patrol",
+          "estimated_week_eur_monohull_6pax": 65,
+          "estimated_week_eur_catamaran_8pax": 85,
+          "payment_method": "Online via autorizzazioni.lamaddalenapark.it (PagoPA) BEFORE entering within 300m of park coastline",
+          "official_portal_url": "https://autorizzazioni.lamaddalenapark.it/",
+          "source_name": "Ente Parco Nazionale Arcipelago di La Maddalena",
+          "verified_date": "2026-12-25",
+          "notes": "Strictly patrolled across Caprera, Budelli, Spargi, and Razzoli; overnight anchoring 21:00–08:00 is restricted in most core marine zones outside authorized park buoys. Many Olbia/Portisco charter boats hold a seasonal fleet permit — verify before buying individually!"
+        },
+        {
+          "id": "fr_bonifacio_tourist_tax",
+          "name": "Bonifacio Port Tourist Tax (Taxe de Séjour)",
+          "data_confidence": "verified_statutory",
+          "pricing_model": "per_person_per_night_conditional",
+          "native_amount": "€0.88/person/night at Port de Plaisance de Bonifacio",
+          "estimated_week_eur_monohull_6pax": 5,
+          "estimated_week_eur_catamaran_8pax": 7,
+          "payment_method": "Added to Bonifacio Harbourmaster invoice",
+          "official_portal_url": "https://bonifacio-marina.corsica/",
+          "source_name": "Port de Plaisance de Bonifacio Official Tariff",
+          "verified_date": "2026-12-25",
+          "notes": "Applies for overnight stops in Bonifacio (Corsica, France)."
+        }
+      ],
+      "mooring_and_marina_rates_nightly_eur": {
+        "marina_data_confidence": "verified_statutory",
+        "marina_peak_monohull_eur": 135,
+        "marina_peak_catamaran_eur": 245,
+        "marina_shoulder_monohull_eur": 85,
+        "marina_shoulder_catamaran_eur": 160,
+        "catamaran_surcharge_pct": 85,
+        "verified_marina_benchmarks": [
+          {
+            "marina": "Port de Bonifacio — High Season Jul–Aug (LOA × Beam m² formula, incl. 20% VAT)",
+            "monohull_eur": 79,
+            "catamaran_eur": 217,
+            "data_confidence": "verified_statutory",
+            "source_url": "https://bonifacio-marina.corsica/",
+            "notes": "Exact official surface formula: 49.2 m² monohull (Tier 26–56 m² @ €1.60/m²) = €78.72/n; 98.6 m² catamaran (Tier 93–150 m² @ €2.20/m²) = €216.92/n! Catamarans pay 2.75× more than a 40ft monohull in Bonifacio!"
+          },
+          {
+            "marina": "Anse de la Caténa ZMEL Buoys (Bonifacio outer bay)",
+            "monohull_eur": 25,
+            "catamaran_eur": 50,
+            "data_confidence": "verified_statutory",
+            "source_url": "https://bonifacio-marina.corsica/",
+            "notes": "Official Port de Bonifacio buoy tariff (max 15m LOA, 2.2m draft): €25 mono / €50 catamaran."
+          },
+          {
+            "marina": "Costa Smeralda Luxury Marinas (Porto Cervo / Poltu Quatu / Cala Gavetta peak)",
+            "monohull_eur": 195,
+            "catamaran_eur": 340,
+            "data_confidence": "market_estimate",
+            "source_url": "https://www.lamaddalenapark.it/",
+            "notes": "Porto Cervo & Poltu Quatu easily reach €200–€400+/night in August; Cala Gavetta / Santa Teresa sit closer to €95–€160 mono."
+          }
+        ],
+        "buoy_data_confidence": "verified_statutory",
+        "mooring_buoy_monohull_eur": 35,
+        "mooring_buoy_catamaran_eur": 60,
+        "buoy_notes": "Bonifacio Caténa (€25/€50) and La Maddalena eco-buoys provide affordable alternatives to Costa Smeralda marinas.",
+        "free_anchorage_eur": 0,
+        "free_anchorage_feasibility": "High",
+        "anchorage_notes": "Spectacular free granite-cove anchorages in Caprera, Spargi, Budelli (outer), and Lavezzi Islands (Corsica) with valid park permit.",
+        "base_nights_included": true,
+        "typical_away_nights_per_week": 5
+      },
+      "iconic_stops": [
+        {
+          "name": "Marina di Portisco (Base)",
+          "lat": 41.034,
+          "lng": 9.525,
+          "type": "marina",
+          "night_mono_eur": 0,
+          "night_cat_eur": 0,
+          "data_confidence": "market_estimate",
+          "note": "20 min from Olbia (OLB) airport; home base nights included."
+        },
+        {
+          "name": "Cala Coticcio / Porto Palma (Caprera)",
+          "lat": 41.186,
+          "lng": 9.459,
+          "type": "anchorage",
+          "night_mono_eur": 0,
+          "night_cat_eur": 0,
+          "data_confidence": "verified_statutory",
+          "note": "La Maddalena Park permit required; crystal emerald water."
+        },
+        {
+          "name": "Cala Gavetta (La Maddalena)",
+          "lat": 41.212,
+          "lng": 9.406,
+          "type": "marina",
+          "night_mono_eur": 115,
+          "night_cat_eur": 205,
+          "data_confidence": "market_estimate",
+          "note": "Lively island town port; water & provisioning top-up."
+        },
+        {
+          "name": "Îles Lavezzi (Corsica)",
+          "lat": 41.34,
+          "lng": 9.254,
+          "type": "anchorage",
+          "night_mono_eur": 0,
+          "night_cat_eur": 0,
+          "data_confidence": "market_estimate",
+          "note": "Granite boulder marine reserve; free day/calm-night anchoring."
+        },
+        {
+          "name": "Port de Bonifacio (Corsica)",
+          "lat": 41.387,
+          "lng": 9.156,
+          "type": "marina",
+          "night_mono_eur": 79,
+          "night_cat_eur": 217,
+          "data_confidence": "verified_statutory",
+          "note": "Limestone cliff fjord; surface-area m² pricing penalizes wide-beam catamarans heavily."
+        }
+      ],
+      "crew_and_staffing_eur": {
+        "data_confidence": "market_estimate",
+        "skipper_per_day_eur": 225,
+        "skipper_week_eur": 1575,
+        "skipper_meals_per_day_eur": 40,
+        "hostess_per_day_eur": 180,
+        "hostess_week_eur": 1260,
+        "hostess_meals_per_day_eur": 40,
+        "customary_tip_pct_on_crew": 10
+      },
+      "security_deposit_and_waiver_eur": {
+        "data_confidence": "market_estimate",
+        "refundable_deposit_monohull_eur": 3000,
+        "refundable_deposit_catamaran_eur": 4500,
+        "damage_waiver_nonrefundable_monohull_eur": 320,
+        "damage_waiver_nonrefundable_catamaran_eur": 450,
+        "reduced_refundable_excess_eur": 500
+      },
+      "fuel_and_provisioning_week_eur": {
+        "data_confidence": "market_estimate",
+        "fuel_monohull_week_eur": 175,
+        "fuel_catamaran_week_eur": 310,
+        "water_utilities_week_eur": 40,
+        "provisioning_per_person_week_eur": 235
+      },
+      "true_all_in_summary_example_eur": {
+        "scenario": "7d Peak Bareboat (Catamaran 42ft, 8 crew, Damage Waiver, 2 marina [Bonifacio + Maddalena] + 1 Caténa buoy + 2 free anchorages, La Maddalena permit + fuel + transit log + outboard; excl. groceries)",
+        "advertised_base_eur": 9800,
+        "hidden_extras_total_eur": 1914,
+        "hidden_markup_pct": 19.5,
+        "true_all_in_eur": 11714,
+        "per_person_eur": 1464
+      }
+    },
+    {
+      "id": "balearics-mallorca",
+      "slug": "balearics-mallorca",
+      "name": "Balearic Islands — Mallorca & Menorca (Palma)",
+      "short_name": "Balearics (Mallorca)",
+      "country": "Spain",
+      "region": "Western Mediterranean",
+      "primary_base": "Port de Palma (La Lonja / Real Club Náutico / Marina Naviera Balear)",
+      "coordinates": {
+        "lat": 39.563,
+        "lng": 2.6331
+      },
+      "sailing_profile": {
+        "difficulty": "Beginner–Intermediate",
+        "wind_system": "Reliable Embat (SW afternoon sea breeze, 12–16 kt); occasional N Tramontana north of Menorca",
+        "typical_wind_knots": [
+          10,
+          18
+        ],
+        "peak_gust_knots": 30,
+        "license_required": "Mandatory valid skipper license (ICC / RYA Day Skipper / Spanish PER) + VHF SRC.",
+        "best_months": [
+          "May",
+          "Jun",
+          "Sep",
+          "Oct"
+        ],
+        "peak_months": [
+          "Jul",
+          "Aug"
+        ],
+        "shoulder_months": [
+          "May",
+          "Jun",
+          "Sep"
+        ],
+        "low_months": [
+          "Apr",
+          "Oct"
+        ],
+        "monthly_season_matrix": {
+          "Jan": {
+            "tier": "off",
+            "multiplier": 0.45,
+            "avg_wind_kt": 15,
+            "rating_1_5": 2
+          },
+          "Feb": {
+            "tier": "off",
+            "multiplier": 0.45,
+            "avg_wind_kt": 15,
+            "rating_1_5": 2
+          },
+          "Mar": {
+            "tier": "off",
+            "multiplier": 0.52,
+            "avg_wind_kt": 14,
+            "rating_1_5": 3
+          },
+          "Apr": {
+            "tier": "low",
+            "multiplier": 0.58,
+            "avg_wind_kt": 13,
+            "rating_1_5": 4
+          },
+          "May": {
+            "tier": "shoulder",
+            "multiplier": 0.74,
+            "avg_wind_kt": 12,
+            "rating_1_5": 5
+          },
+          "Jun": {
+            "tier": "shoulder",
+            "multiplier": 0.86,
+            "avg_wind_kt": 13,
+            "rating_1_5": 5
+          },
+          "Jul": {
+            "tier": "peak",
+            "multiplier": 1,
+            "avg_wind_kt": 14,
+            "rating_1_5": 4
+          },
+          "Aug": {
+            "tier": "peak",
+            "multiplier": 1.12,
+            "avg_wind_kt": 14,
+            "rating_1_5": 3
+          },
+          "Sep": {
+            "tier": "shoulder",
+            "multiplier": 0.82,
+            "avg_wind_kt": 13,
+            "rating_1_5": 5
+          },
+          "Oct": {
+            "tier": "low",
+            "multiplier": 0.6,
+            "avg_wind_kt": 13,
+            "rating_1_5": 4
+          },
+          "Nov": {
+            "tier": "off",
+            "multiplier": 0.48,
+            "avg_wind_kt": 15,
+            "rating_1_5": 2
+          },
+          "Dec": {
+            "tier": "off",
+            "multiplier": 0.45,
+            "avg_wind_kt": 15,
+            "rating_1_5": 2
+          }
+        }
+      },
+      "weekly_base_charter_eur": {
+        "data_confidence": "market_estimate",
+        "monohull_40": {
+          "low": 2250,
+          "shoulder": 3400,
+          "peak": 4900,
+          "range_eur": [
+            1900,
+            5800
+          ]
+        },
+        "catamaran_42": {
+          "low": 4100,
+          "shoulder": 6600,
+          "peak": 10200,
+          "range_eur": [
+            3400,
+            12200
+          ]
+        }
+      },
+      "mandatory_base_extras": {
+        "transit_log_eur": {
+          "monohull_40": 320,
+          "catamaran_42": 440,
+          "range_eur": [
+            260,
+            520
+          ],
+          "includes": "Final cleaning, bed linen & towels, cooking gas, base check-in",
+          "data_confidence": "market_estimate"
+        },
+        "outboard_and_toys_eur": {
+          "outboard_included_in_pack": false,
+          "outboard_extra_eur": 120,
+          "sup_weekly_eur": 130,
+          "data_confidence": "market_estimate"
+        }
+      },
+      "statutory_taxes_and_permits": [
+        {
+          "id": "es_balearic_posidonia_buoys",
+          "name": "Balearic Posidonia Eco-Mooring Buoy Tariff (PortsIB / Balears Life Posidonia)",
+          "data_confidence": "verified_statutory",
+          "pricing_model": "per_boat_per_night_buoy",
+          "native_amount": "Overnight voucher (18:30–18:00 next day): €15.73 (≤8m), €36.30 (12m buoy), €53.24 (15m buoy); Day voucher (10:00–18:00): €21.78 (12m) / €31.94 (15m)",
+          "estimated_week_eur_monohull_6pax": 73,
+          "estimated_week_eur_catamaran_8pax": 106,
+          "payment_method": "Advance reservation required via reservas.portsib.es (vessel registration required)",
+          "official_portal_url": "https://reservas.portsib.es/",
+          "source_name": "Ports de les Illes Balears (PortsIB) — Official Posidonia Buoy Tariff",
+          "verified_date": "2026-12-25",
+          "notes": "Anchoring over Posidonia oceanica seagrass is strictly illegal under Balearic Decree 25/2018 with heavy fines (VHF Ch 68 Posidonia Surveillance); eco-buoy fields (Cabrera, Sant Elm, Formentor, Cala Blava) require online booking via PortsIB. Example assumes 2 eco-buoy nights. Note: Balearic Sustainable Tourism Tax (Ecotasa/ITS) applies to tourist vessels calling at Balearic ports — verify whether commercial charter operators bundle or exempt bareboat leases."
+        },
+        {
+          "id": "es_cabrera_permit",
+          "name": "Cabrera Maritime-Terrestrial National Park Navigation & Buoy Permit",
+          "data_confidence": "verified_statutory",
+          "pricing_model": "per_boat_per_night_conditional",
+          "native_amount": "Free navigation permit + mandatory overnight PortsIB buoy (€36.30 for 12m / €53.24 for 15m; max 2 nights Jul–Aug, opens 20 days prior)",
+          "estimated_week_eur_monohull_6pax": 0,
+          "estimated_week_eur_catamaran_8pax": 0,
+          "optional_trigger_eur_peak": 53,
+          "payment_method": "Online via caib.es / reservas.portsib.es",
+          "official_portal_url": "https://atlasposidonia.com/",
+          "source_name": "Govern de les Illes Balears — Cabrera NP & Atlas Posidonia",
+          "verified_date": "2026-12-25",
+          "notes": "Zero free anchoring inside Cabrera National Park; buoys sell out within minutes 20 days before arrival in summer."
+        }
+      ],
+      "mooring_and_marina_rates_nightly_eur": {
+        "marina_data_confidence": "market_estimate",
+        "marina_peak_monohull_eur": 155,
+        "marina_peak_catamaran_eur": 275,
+        "marina_shoulder_monohull_eur": 95,
+        "marina_shoulder_catamaran_eur": 170,
+        "catamaran_surcharge_pct": 80,
+        "verified_marina_benchmarks": [
+          {
+            "marina": "PortsIB Public Harbours (Sóller, Pollença, Porto Cristo, Colonia St. Jordi)",
+            "monohull_eur": 75,
+            "catamaran_eur": 135,
+            "data_confidence": "market_estimate",
+            "source_url": "https://www.portsib.es/",
+            "notes": "Public PortsIB berths (€50–€90/n mono peak) are dramatically cheaper than private marinas but sell out weeks ahead via reservas.portsib.es."
+          },
+          {
+            "marina": "Private Clubs Náuticos & Luxury Marinas (Puerto Portals, Port Adriano, Palma)",
+            "monohull_eur": 220,
+            "catamaran_eur": 395,
+            "data_confidence": "market_estimate",
+            "source_url": "https://www.portsib.es/",
+            "notes": "Private marinas quote €180–€350+ mono peak EXCLUDING 21% Spanish IVA, T5 port tax, and metered power/water (+50% to +100% catamaran beam surcharge)."
+          }
+        ],
+        "buoy_data_confidence": "verified_statutory",
+        "mooring_buoy_monohull_eur": 36,
+        "mooring_buoy_catamaran_eur": 53,
+        "buoy_notes": "Official PortsIB overnight Posidonia buoys: €36.30 (12m class) / €53.24 (15m class, typical for 42ft catamarans due to beam/LOA).",
+        "free_anchorage_eur": 0,
+        "free_anchorage_feasibility": "Restricted (Posidonia Enforcement)",
+        "anchorage_notes": "Free anchoring is permitted ONLY over pure sand verified via the official Atlas Posidonia app — surveillance boats actively fine crews whose chain drags across Posidonia seagrass.",
+        "base_nights_included": true,
+        "typical_away_nights_per_week": 5
+      },
+      "iconic_stops": [
+        {
+          "name": "Port de Palma (Base)",
+          "lat": 39.563,
+          "lng": 2.633,
+          "type": "marina",
+          "night_mono_eur": 0,
+          "night_cat_eur": 0,
+          "data_confidence": "market_estimate",
+          "note": "15 min from PMI airport; home base nights included."
+        },
+        {
+          "name": "Cabrera National Park",
+          "lat": 39.146,
+          "lng": 2.931,
+          "type": "buoy",
+          "night_mono_eur": 36,
+          "night_cat_eur": 53,
+          "data_confidence": "verified_statutory",
+          "note": "Mandatory PortsIB buoy reservation 20 days in advance."
+        },
+        {
+          "name": "Es Trenc / Cala Pi",
+          "lat": 39.342,
+          "lng": 2.976,
+          "type": "anchorage",
+          "night_mono_eur": 0,
+          "night_cat_eur": 0,
+          "data_confidence": "market_estimate",
+          "note": "Sand-only anchoring strictly enforced via Posidonia patrol."
+        },
+        {
+          "name": "Port de Sóller (PortsIB)",
+          "lat": 39.796,
+          "lng": 2.694,
+          "type": "marina",
+          "night_mono_eur": 80,
+          "night_cat_eur": 145,
+          "data_confidence": "market_estimate",
+          "note": "Dramatic Tramuntana mountain harbor; book PortsIB well ahead."
+        },
+        {
+          "name": "Puerto Portals / Club Náutico",
+          "lat": 39.532,
+          "lng": 2.57,
+          "type": "marina",
+          "night_mono_eur": 210,
+          "night_cat_eur": 370,
+          "data_confidence": "market_estimate",
+          "note": "Luxury private marina (+21% IVA + metered utilities)."
+        }
+      ],
+      "crew_and_staffing_eur": {
+        "data_confidence": "market_estimate",
+        "skipper_per_day_eur": 230,
+        "skipper_week_eur": 1610,
+        "skipper_meals_per_day_eur": 40,
+        "hostess_per_day_eur": 185,
+        "hostess_week_eur": 1295,
+        "hostess_meals_per_day_eur": 40,
+        "customary_tip_pct_on_crew": 10
+      },
+      "security_deposit_and_waiver_eur": {
+        "data_confidence": "market_estimate",
+        "refundable_deposit_monohull_eur": 3000,
+        "refundable_deposit_catamaran_eur": 4800,
+        "damage_waiver_nonrefundable_monohull_eur": 330,
+        "damage_waiver_nonrefundable_catamaran_eur": 460,
+        "reduced_refundable_excess_eur": 550
+      },
+      "fuel_and_provisioning_week_eur": {
+        "data_confidence": "market_estimate",
+        "fuel_monohull_week_eur": 180,
+        "fuel_catamaran_week_eur": 320,
+        "water_utilities_week_eur": 45,
+        "provisioning_per_person_week_eur": 230
+      },
+      "true_all_in_summary_example_eur": {
+        "scenario": "7d Peak Bareboat (Catamaran 42ft, 8 crew, Damage Waiver, 2 marina + 2 Posidonia eco-buoy + 1 sand anchorage, fuel + transit log + outboard; excl. groceries)",
+        "advertised_base_eur": 10200,
+        "hidden_extras_total_eur": 2041,
+        "hidden_markup_pct": 20,
+        "true_all_in_eur": 12241,
+        "per_person_eur": 1530
+      }
+    },
+    {
+      "id": "french-polynesia-raiatea",
+      "slug": "french-polynesia-raiatea",
+      "name": "French Polynesia — Raiatea & Bora Bora",
+      "short_name": "French Polynesia",
+      "country": "French Polynesia",
+      "region": "South Pacific / Society Islands",
+      "primary_base": "Marina Apooiti / Uturoa (Raiatea)",
+      "coordinates": {
+        "lat": -16.7279,
+        "lng": -151.4875
+      },
+      "sailing_profile": {
+        "difficulty": "Intermediate (Coral Pass & Eyeball Lagoon Navigation)",
+        "wind_system": "SE Trade Winds (10–20 kt May–Oct); occasional Maraamu (25–35 kt Jun–Aug); tropical cyclone season Nov–Apr",
+        "typical_wind_knots": [
+          12,
+          20
+        ],
+        "peak_gust_knots": 35,
+        "license_required": "Strong sailing résumé required (catamaran experience + reef/eyeball navigation comfort); formal ICC helpful but fleets review practical experience.",
+        "best_months": [
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct"
+        ],
+        "peak_months": [
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct"
+        ],
+        "shoulder_months": [
+          "May",
+          "Jun",
+          "Nov"
+        ],
+        "low_months": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "Dec"
+        ],
+        "monthly_season_matrix": {
+          "Jan": {
+            "tier": "low",
+            "multiplier": 0.58,
+            "avg_wind_kt": 13,
+            "rating_1_5": 2
+          },
+          "Feb": {
+            "tier": "low",
+            "multiplier": 0.58,
+            "avg_wind_kt": 13,
+            "rating_1_5": 2
+          },
+          "Mar": {
+            "tier": "low",
+            "multiplier": 0.62,
+            "avg_wind_kt": 13,
+            "rating_1_5": 3
+          },
+          "Apr": {
+            "tier": "shoulder",
+            "multiplier": 0.72,
+            "avg_wind_kt": 14,
+            "rating_1_5": 4
+          },
+          "May": {
+            "tier": "shoulder",
+            "multiplier": 0.8,
+            "avg_wind_kt": 15,
+            "rating_1_5": 5
+          },
+          "Jun": {
+            "tier": "shoulder",
+            "multiplier": 0.88,
+            "avg_wind_kt": 16,
+            "rating_1_5": 5
+          },
+          "Jul": {
+            "tier": "peak",
+            "multiplier": 1,
+            "avg_wind_kt": 17,
+            "rating_1_5": 5
+          },
+          "Aug": {
+            "tier": "peak",
+            "multiplier": 1.08,
+            "avg_wind_kt": 18,
+            "rating_1_5": 5
+          },
+          "Sep": {
+            "tier": "peak",
+            "multiplier": 0.98,
+            "avg_wind_kt": 16,
+            "rating_1_5": 5
+          },
+          "Oct": {
+            "tier": "peak",
+            "multiplier": 0.95,
+            "avg_wind_kt": 15,
+            "rating_1_5": 5
+          },
+          "Nov": {
+            "tier": "shoulder",
+            "multiplier": 0.78,
+            "avg_wind_kt": 14,
+            "rating_1_5": 4
+          },
+          "Dec": {
+            "tier": "low",
+            "multiplier": 0.7,
+            "avg_wind_kt": 14,
+            "rating_1_5": 3
+          }
+        }
+      },
+      "weekly_base_charter_eur": {
+        "data_confidence": "market_estimate",
+        "monohull_40": {
+          "low": 3400,
+          "shoulder": 4900,
+          "peak": 6500,
+          "range_eur": [
+            2900,
+            7400
+          ]
+        },
+        "catamaran_42": {
+          "low": 4800,
+          "shoulder": 7600,
+          "peak": 10800,
+          "range_eur": [
+            4000,
+            14500
+          ]
+        }
+      },
+      "mandatory_base_extras": {
+        "transit_log_eur": {
+          "monohull_40": 320,
+          "catamaran_42": 450,
+          "range_eur": [
+            280,
+            580
+          ],
+          "includes": "Final cleaning, lagoon chart briefing, linen, cooking gas, outboard dinghy",
+          "data_confidence": "market_estimate"
+        },
+        "outboard_and_toys_eur": {
+          "outboard_included_in_pack": true,
+          "outboard_extra_eur": 0,
+          "sup_weekly_eur": 150,
+          "data_confidence": "market_estimate"
+        }
+      },
+      "statutory_taxes_and_permits": [
+        {
+          "id": "pf_bora_bora_mooring",
+          "name": "Bora Bora Lagoon Official Mooring Fee (BBMS — Purple Diamond Fields)",
+          "data_confidence": "verified_statutory",
+          "pricing_model": "per_boat_per_night_buoy",
+          "native_amount": "4,000 XPF (~€33.50 / ~$36 USD) per yacht per night collected on water by Bora Bora Moorings Services (VHF Ch 9); functional black-water holding tank legally mandatory",
+          "estimated_week_eur_monohull_6pax": 67,
+          "estimated_week_eur_catamaran_8pax": 67,
+          "payment_method": "Card or XPF cash collected by BBMS speedboat attendant inside Bora Bora lagoon",
+          "official_portal_url": "https://www.service-public.pf/dpam/",
+          "source_name": "Bora Bora Moorings Services (BBMS) & DPAM French Polynesia Lagoon Rules",
+          "verified_date": "2026-12-25",
+          "notes": "Free anchoring is largely prohibited across Bora Bora lagoon to protect coral; example reflects 2 nights in Bora Bora. Reef-safe sunscreen & strict waste sorting enforced."
+        }
+      ],
+      "mooring_and_marina_rates_nightly_eur": {
+        "marina_data_confidence": "market_estimate",
+        "marina_peak_monohull_eur": 55,
+        "marina_peak_catamaran_eur": 85,
+        "marina_shoulder_monohull_eur": 45,
+        "marina_shoulder_catamaran_eur": 70,
+        "catamaran_surcharge_pct": 55,
+        "verified_marina_benchmarks": [
+          {
+            "marina": "Bora Bora Moorings Services (BBMS — 4,000 XPF/night)",
+            "monohull_eur": 34,
+            "catamaran_eur": 34,
+            "data_confidence": "verified_statutory",
+            "source_url": "https://www.moorings.com/",
+            "notes": "Flat 4,000 XPF (€33.50) per night regardless of hull type; no marinas exist for transient charter stays outside base Marina Apooiti."
+          },
+          {
+            "marina": "Marina Apooiti (Raiatea Base)",
+            "monohull_eur": 0,
+            "catamaran_eur": 0,
+            "data_confidence": "market_estimate",
+            "source_url": "https://www.moorings.com/",
+            "notes": "Embarkation/disembarkation nights included for fleet boats; Taha'a pearl-farm & restaurant moorings are typically free when dining/visiting."
+          }
+        ],
+        "buoy_data_confidence": "verified_statutory",
+        "mooring_buoy_monohull_eur": 34,
+        "mooring_buoy_catamaran_eur": 34,
+        "buoy_notes": "Bora Bora requires 4,000 XPF (€33.50)/night BBMS moorings; Taha'a and Huahine buoys are free or €15–€25 (often waived with dinner).",
+        "free_anchorage_eur": 0,
+        "free_anchorage_feasibility": "Moderate (Strict in Bora Bora, Open in Taha'a/Huahine)",
+        "anchorage_notes": "Catamaran-dominant ground (shallow 1.2m draft essential for coral motus). Bora Bora restricts anchoring to designated zones/buoys; Taha'a & Raiatea have ample free sand anchorages.",
+        "base_nights_included": true,
+        "typical_away_nights_per_week": 6
+      },
+      "iconic_stops": [
+        {
+          "name": "Marina Apooiti (Raiatea Base)",
+          "lat": -16.728,
+          "lng": -151.488,
+          "type": "marina",
+          "night_mono_eur": 0,
+          "night_cat_eur": 0,
+          "data_confidence": "market_estimate",
+          "note": "5 min from Raiatea (RFP) domestic airport (45 min flight from Papeete PPT)."
+        },
+        {
+          "name": "Taha'a — Coral Garden & Pearl Farms",
+          "lat": -16.588,
+          "lng": -151.547,
+          "type": "anchorage",
+          "night_mono_eur": 0,
+          "night_cat_eur": 0,
+          "data_confidence": "market_estimate",
+          "note": "Shares outer barrier reef with Raiatea; free lagoon anchorages & restaurant moorings."
+        },
+        {
+          "name": "Bora Bora Lagoon (BBMS Buoy)",
+          "lat": -16.504,
+          "lng": -151.741,
+          "type": "buoy",
+          "night_mono_eur": 34,
+          "night_cat_eur": 34,
+          "data_confidence": "verified_statutory",
+          "note": "4,000 XPF/night BBMS buoy; black-water holding tank mandatory."
+        },
+        {
+          "name": "Huahine (Avea Bay / Fare)",
+          "lat": -16.716,
+          "lng": -151.036,
+          "type": "anchorage",
+          "night_mono_eur": 0,
+          "night_cat_eur": 0,
+          "data_confidence": "market_estimate",
+          "note": "22 NM open-ocean hop from Raiatea; uncrowded free lagoon anchorages."
+        }
+      ],
+      "crew_and_staffing_eur": {
+        "data_confidence": "market_estimate",
+        "skipper_per_day_eur": 260,
+        "skipper_week_eur": 1820,
+        "skipper_meals_per_day_eur": 50,
+        "hostess_per_day_eur": 220,
+        "hostess_week_eur": 1540,
+        "hostess_meals_per_day_eur": 50,
+        "customary_tip_pct_on_crew": 10
+      },
+      "security_deposit_and_waiver_eur": {
+        "data_confidence": "market_estimate",
+        "refundable_deposit_monohull_eur": 4000,
+        "refundable_deposit_catamaran_eur": 6000,
+        "damage_waiver_nonrefundable_monohull_eur": 380,
+        "damage_waiver_nonrefundable_catamaran_eur": 560,
+        "reduced_refundable_excess_eur": 800
+      },
+      "fuel_and_provisioning_week_eur": {
+        "data_confidence": "market_estimate",
+        "fuel_monohull_week_eur": 140,
+        "fuel_catamaran_week_eur": 260,
+        "water_utilities_week_eur": 30,
+        "provisioning_per_person_week_eur": 360
+      },
+      "true_all_in_summary_example_eur": {
+        "scenario": "7d Peak Bareboat (Catamaran 42ft, 8 crew, Damage Waiver, 3 Bora Bora/lagoon buoys + 3 free motu anchorages, fuel + transit log; excl. groceries & inter-island PPT–RFP flights)",
+        "advertised_base_eur": 10800,
+        "hidden_extras_total_eur": 1402,
+        "hidden_markup_pct": 13,
+        "true_all_in_eur": 12202,
+        "per_person_eur": 1525
+      }
+    },
+    {
+      "id": "seychelles-mahe",
+      "slug": "seychelles-mahe",
+      "name": "Seychelles — Mahé, Praslin & La Digue",
+      "short_name": "Seychelles",
+      "country": "Seychelles",
+      "region": "Indian Ocean",
+      "primary_base": "Eden Island Marina (Mahé)",
+      "coordinates": {
+        "lat": -4.64,
+        "lng": 55.475
+      },
+      "sailing_profile": {
+        "difficulty": "Intermediate (Granite Reefs & Monsoon Swell)",
+        "wind_system": "SE Monsoon (May–Sep, dry & brisk 15–22 kt) vs NW Monsoon (Nov–Mar, warm & light 8–15 kt); calm glass transitions in Apr & Oct",
+        "typical_wind_knots": [
+          10,
+          20
+        ],
+        "peak_gust_knots": 26,
+        "license_required": "Valid skipper license (ICC / RYA Day Skipper) + documented multihull sailing résumé; zero cyclones (outside cyclone belt).",
+        "best_months": [
+          "Apr",
+          "May",
+          "Oct",
+          "Nov"
+        ],
+        "peak_months": [
+          "Dec",
+          "Jan",
+          "Apr",
+          "Jul",
+          "Aug",
+          "Oct"
+        ],
+        "shoulder_months": [
+          "Feb",
+          "Mar",
+          "Sep",
+          "Nov"
+        ],
+        "low_months": [
+          "May",
+          "Jun"
+        ],
+        "monthly_season_matrix": {
+          "Jan": {
+            "tier": "peak",
+            "multiplier": 1,
+            "avg_wind_kt": 12,
+            "rating_1_5": 4
+          },
+          "Feb": {
+            "tier": "shoulder",
+            "multiplier": 0.85,
+            "avg_wind_kt": 12,
+            "rating_1_5": 4
+          },
+          "Mar": {
+            "tier": "shoulder",
+            "multiplier": 0.88,
+            "avg_wind_kt": 10,
+            "rating_1_5": 4
+          },
+          "Apr": {
+            "tier": "peak",
+            "multiplier": 0.96,
+            "avg_wind_kt": 8,
+            "rating_1_5": 5
+          },
+          "May": {
+            "tier": "low",
+            "multiplier": 0.68,
+            "avg_wind_kt": 15,
+            "rating_1_5": 5
+          },
+          "Jun": {
+            "tier": "low",
+            "multiplier": 0.65,
+            "avg_wind_kt": 19,
+            "rating_1_5": 4
+          },
+          "Jul": {
+            "tier": "peak",
+            "multiplier": 0.95,
+            "avg_wind_kt": 20,
+            "rating_1_5": 4
+          },
+          "Aug": {
+            "tier": "peak",
+            "multiplier": 1.02,
+            "avg_wind_kt": 20,
+            "rating_1_5": 4
+          },
+          "Sep": {
+            "tier": "shoulder",
+            "multiplier": 0.84,
+            "avg_wind_kt": 16,
+            "rating_1_5": 4
+          },
+          "Oct": {
+            "tier": "peak",
+            "multiplier": 0.96,
+            "avg_wind_kt": 10,
+            "rating_1_5": 5
+          },
+          "Nov": {
+            "tier": "shoulder",
+            "multiplier": 0.82,
+            "avg_wind_kt": 10,
+            "rating_1_5": 5
+          },
+          "Dec": {
+            "tier": "peak",
+            "multiplier": 1.12,
+            "avg_wind_kt": 12,
+            "rating_1_5": 4
+          }
+        }
+      },
+      "weekly_base_charter_eur": {
+        "data_confidence": "market_estimate",
+        "monohull_40": {
+          "low": 2900,
+          "shoulder": 4200,
+          "peak": 5800,
+          "range_eur": [
+            2500,
+            6800
+          ]
+        },
+        "catamaran_42": {
+          "low": 4600,
+          "shoulder": 6900,
+          "peak": 9600,
+          "range_eur": [
+            3900,
+            12800
+          ]
+        }
+      },
+      "mandatory_base_extras": {
+        "transit_log_eur": {
+          "monohull_40": 350,
+          "catamaran_42": 480,
+          "range_eur": [
+            300,
+            600
+          ],
+          "includes": "Final cleaning, bed linen & towels, cooking gas, base departure clearance",
+          "data_confidence": "market_estimate"
+        },
+        "outboard_and_toys_eur": {
+          "outboard_included_in_pack": true,
+          "outboard_extra_eur": 0,
+          "sup_weekly_eur": 140,
+          "data_confidence": "market_estimate"
+        }
+      },
+      "statutory_taxes_and_permits": [
+        {
+          "id": "sc_env_sustainability_levy",
+          "name": "Seychelles Tourism Environmental Sustainability Levy",
+          "data_confidence": "verified_statutory",
+          "pricing_model": "per_person_per_night",
+          "native_amount": "SCR 100 (~€6.58 / ~$7.10 USD) per person per night for yachts (children ≤12 and official crew exempt)",
+          "estimated_week_eur_monohull_6pax": 276,
+          "estimated_week_eur_catamaran_8pax": 368,
+          "payment_method": "Collected at Eden Island charter base check-in per passenger night",
+          "official_portal_url": "https://www.finance.gov.sc/",
+          "source_name": "Ministry of Finance, Seychelles — Tourism Environmental Sustainability Levy",
+          "verified_date": "2026-12-25",
+          "notes": "Often omitted from headline charter prices; adds €368/week for a crew of 8 adults."
+        },
+        {
+          "id": "sc_spga_marine_parks",
+          "name": "SPGA Marine National Park Entry & Overnight Yacht Mooring Fees",
+          "data_confidence": "verified_statutory",
+          "pricing_model": "per_person_visit_plus_boat_night",
+          "native_amount": "Entry (non-residents 12+): Curieuse SCR 300 (~€19.75/pax); Sainte Anne, Ile Cocos, Baie Ternay, Port Launay SCR 200 (~€13.15/pax each) + Overnight Yacht Mooring Buoy SCR 250 (~€16.45/yacht/night)",
+          "estimated_week_eur_monohull_6pax": 310,
+          "estimated_week_eur_catamaran_8pax": 402,
+          "payment_method": "SPGA Online Ticketing (spga.gov.sc/tickets) or park rangers on water (card/SCR)",
+          "official_portal_url": "https://www.spga.gov.sc/tickets",
+          "source_name": "Seychelles Parks and Gardens Authority (SPGA) Official Tariff",
+          "verified_date": "2026-12-25",
+          "notes": "Typical 7-day Inner Islands itinerary visits Curieuse (SCR 300), Sainte Anne (SCR 200), and Ile Cocos (SCR 200) = SCR 700 (~€46/adult) + 2 SPGA overnight buoys (SCR 500 = ~€33/boat)."
+        }
+      ],
+      "mooring_and_marina_rates_nightly_eur": {
+        "marina_data_confidence": "market_estimate",
+        "marina_peak_monohull_eur": 60,
+        "marina_peak_catamaran_eur": 85,
+        "marina_shoulder_monohull_eur": 50,
+        "marina_shoulder_catamaran_eur": 70,
+        "catamaran_surcharge_pct": 45,
+        "verified_marina_benchmarks": [
+          {
+            "marina": "SPGA Marine National Park Overnight Mooring Buoy (SCR 250/night)",
+            "monohull_eur": 16,
+            "catamaran_eur": 16,
+            "data_confidence": "verified_statutory",
+            "source_url": "https://www.spga.gov.sc/",
+            "notes": "Official SPGA overnight yacht fee SCR 250 (~€16.45/night) on top of per-person park conservation entry."
+          },
+          {
+            "marina": "Eden Island Marina (Mahé) / Baie Sainte Anne Jetty (Praslin)",
+            "monohull_eur": 55,
+            "catamaran_eur": 80,
+            "data_confidence": "market_estimate",
+            "source_url": "https://www.edenislandmarina.com/",
+            "notes": "Home base nights included at Eden Island; La Digue tiny harbour costs ~€40–€60/n (strict space limit)."
+          }
+        ],
+        "buoy_data_confidence": "verified_statutory",
+        "mooring_buoy_monohull_eur": 17,
+        "mooring_buoy_catamaran_eur": 17,
+        "buoy_notes": "Official SPGA buoys cost SCR 250 (~€16.50/night); anchoring inside core reef conservation parks is prohibited.",
+        "free_anchorage_eur": 0,
+        "free_anchorage_feasibility": "High (Outside Core Parks)",
+        "anchorage_notes": "Free sand anchoring at Anse Lazio (Praslin), Beau Vallon (Mahé), and Grand Soeur outer bay depending on monsoon swell direction.",
+        "base_nights_included": true,
+        "typical_away_nights_per_week": 6
+      },
+      "iconic_stops": [
+        {
+          "name": "Eden Island Marina (Mahé Base)",
+          "lat": -4.64,
+          "lng": 55.475,
+          "type": "marina",
+          "night_mono_eur": 0,
+          "night_cat_eur": 0,
+          "data_confidence": "market_estimate",
+          "note": "10 min from SEZ international airport; home base nights included."
+        },
+        {
+          "name": "Sainte Anne Marine Park",
+          "lat": -4.609,
+          "lng": 55.502,
+          "type": "buoy",
+          "night_mono_eur": 17,
+          "night_cat_eur": 17,
+          "data_confidence": "verified_statutory",
+          "note": "SPGA park entry SCR 200/pax + SCR 250/night yacht buoy."
+        },
+        {
+          "name": "Curieuse Marine National Park",
+          "lat": -4.282,
+          "lng": 55.733,
+          "type": "buoy",
+          "night_mono_eur": 17,
+          "night_cat_eur": 17,
+          "data_confidence": "verified_statutory",
+          "note": "Aldabra giant tortoise sanctuary; SPGA entry SCR 300/pax + SCR 250 buoy."
+        },
+        {
+          "name": "Anse Lazio (Praslin)",
+          "lat": -4.294,
+          "lng": 55.701,
+          "type": "anchorage",
+          "night_mono_eur": 0,
+          "night_cat_eur": 0,
+          "data_confidence": "market_estimate",
+          "note": "World-famous granite-framed beach; free sand anchoring."
+        },
+        {
+          "name": "La Digue / Ile Cocos",
+          "lat": -4.349,
+          "lng": 55.828,
+          "type": "marina",
+          "night_mono_eur": 45,
+          "night_cat_eur": 65,
+          "data_confidence": "market_estimate",
+          "note": "Tiny harbour at La Passe (~€45–€65) + SCR 200/pax day stop at Ile Cocos."
+        }
+      ],
+      "crew_and_staffing_eur": {
+        "data_confidence": "market_estimate",
+        "skipper_per_day_eur": 210,
+        "skipper_week_eur": 1470,
+        "skipper_meals_per_day_eur": 45,
+        "hostess_per_day_eur": 180,
+        "hostess_week_eur": 1260,
+        "hostess_meals_per_day_eur": 45,
+        "customary_tip_pct_on_crew": 10
+      },
+      "security_deposit_and_waiver_eur": {
+        "data_confidence": "market_estimate",
+        "refundable_deposit_monohull_eur": 3500,
+        "refundable_deposit_catamaran_eur": 5000,
+        "damage_waiver_nonrefundable_monohull_eur": 350,
+        "damage_waiver_nonrefundable_catamaran_eur": 490,
+        "reduced_refundable_excess_eur": 650
+      },
+      "fuel_and_provisioning_week_eur": {
+        "data_confidence": "market_estimate",
+        "fuel_monohull_week_eur": 160,
+        "fuel_catamaran_week_eur": 280,
+        "water_utilities_week_eur": 35,
+        "provisioning_per_person_week_eur": 310
+      },
+      "true_all_in_summary_example_eur": {
+        "scenario": "7d Peak Bareboat (Catamaran 42ft, 8 crew, Damage Waiver, 1 La Digue harbour + 2 SPGA park buoys + 3 free anchorages, Environmental Levy SCR 100/pax/n + SPGA park fees + fuel + transit log; excl. groceries)",
+        "advertised_base_eur": 9600,
+        "hidden_extras_total_eur": 2120,
+        "hidden_markup_pct": 22.1,
+        "true_all_in_eur": 11720,
+        "per_person_eur": 1465
+      }
+    }
+  ],
+  "vs_pairs": [
+    {
+      "id": "catamaran-42-vs-monohull-41-croatia-8pax",
+      "title": "Catamaran 42ft vs Monohull 41ft in Croatia (Split) for 8 Crew",
+      "subtitle": "7-day Shoulder Season (June/September) · 3 ACI Marinas + 2 Buoys · Bareboat + Damage Waiver (excl. groceries)",
+      "ground_id": "croatia-split",
+      "crew_size": 8,
+      "season": "shoulder",
+      "option_a": {
+        "label": "42ft Catamaran (4 Cabins, 8 Crew)",
+        "advertised_base_eur": 5800,
+        "mandatory_extras_and_waiver_eur": 910,
+        "statutory_taxes_eur": 74,
+        "moorings_and_marinas_eur": 682,
+        "fuel_and_utilities_eur": 310,
+        "true_all_in_eur": 7776,
+        "per_person_eur": 972,
+        "hidden_markup_pct": 34.1
+      },
+      "option_b": {
+        "label": "41ft Monohull (4 Cabins, 8 Crew)",
+        "advertised_base_eur": 3100,
+        "mandatory_extras_and_waiver_eur": 670,
+        "statutory_taxes_eur": 74,
+        "moorings_and_marinas_eur": 396,
+        "fuel_and_utilities_eur": 180,
+        "true_all_in_eur": 4420,
+        "per_person_eur": 553,
+        "hidden_markup_pct": 42.6
+      },
+      "delta_eur": 3356,
+      "delta_per_person_eur": 419,
+      "verdict": "Splitting a 42ft catamaran across 8 people costs €419 more per person all-in than a cramped 41ft monohull — driven not just by base hire (+€2,700) but by Croatia's +100% ACI multihull marina surcharge and higher twin-engine diesel burn."
+    },
+    {
+      "id": "croatia-split-vs-greece-ionian",
+      "title": "Croatia Split (Dalmatia) vs Greece Ionian (Lefkada)",
+      "subtitle": "7-day July Peak · 42ft Catamaran · 8 Crew · Bareboat + Damage Waiver + 3 Port Nights + 2 Buoy/Free Nights (excl. groceries)",
+      "crew_size": 8,
+      "season": "peak",
+      "option_a": {
+        "label": "Croatia — Split & Dalmatia (3 ACI Marinas + 2 Buoys)",
+        "advertised_base_eur": 8600,
+        "mandatory_extras_and_waiver_eur": 910,
+        "statutory_taxes_eur": 74,
+        "moorings_and_marinas_eur": 862,
+        "fuel_and_utilities_eur": 310,
+        "true_all_in_eur": 10756,
+        "per_person_eur": 1345,
+        "hidden_markup_pct": 25.1
+      },
+      "option_b": {
+        "label": "Greece — Ionian Islands (3 Village Quays + 2 Free Bays)",
+        "advertised_base_eur": 8100,
+        "mandatory_extras_and_waiver_eur": 690,
+        "statutory_taxes_eur": 77,
+        "moorings_and_marinas_eur": 66,
+        "fuel_and_utilities_eur": 280,
+        "true_all_in_eur": 9213,
+        "per_person_eur": 1152,
+        "hidden_markup_pct": 13.7
+      },
+      "delta_eur": 1543,
+      "delta_per_person_eur": 193,
+      "verdict": "Headline charter rates look only €500 apart, yet Greece Ionian saves €1,543 total (€193/person) once ACI Croatia's €244/night catamaran marina fees vs €15–€30 Greek municipal quays are accounted for."
+    },
+    {
+      "id": "greece-cyclades-vs-ionian",
+      "title": "Greece Cyclades (Meltemi) vs Greece Ionian (Family Calm)",
+      "subtitle": "7-day July Peak · 41ft Monohull · 6 Crew · Bareboat + Damage Waiver (excl. groceries)",
+      "crew_size": 6,
+      "season": "peak",
+      "option_a": {
+        "label": "Greece — Cyclades (Athens Alimos → Paros/Milos)",
+        "advertised_base_eur": 4200,
+        "mandatory_extras_and_waiver_eur": 500,
+        "statutory_taxes_eur": 74,
+        "moorings_and_marinas_eur": 64,
+        "fuel_and_utilities_eur": 255,
+        "true_all_in_eur": 5093,
+        "per_person_eur": 849,
+        "hidden_markup_pct": 21.3
+      },
+      "option_b": {
+        "label": "Greece — Ionian Islands (Lefkada → Meganisi/Ithaca)",
+        "advertised_base_eur": 4050,
+        "mandatory_extras_and_waiver_eur": 480,
+        "statutory_taxes_eur": 74,
+        "moorings_and_marinas_eur": 42,
+        "fuel_and_utilities_eur": 175,
+        "true_all_in_eur": 4821,
+        "per_person_eur": 804,
+        "hidden_markup_pct": 19
+      },
+      "delta_eur": 272,
+      "delta_per_person_eur": 45,
+      "verdict": "Costs are nearly identical (€45/person apart), so the decision is 100% seamanship: Cyclades brings 20–35 kt Meltemi gusts and higher motoring fuel burn into headwinds; Ionian delivers 8–16 kt calm afternoon sails ideal for families."
+    },
+    {
+      "id": "bareboat-self-skippered-vs-skippered",
+      "title": "Bareboat Self-Skippered vs Skippered Charter",
+      "subtitle": "7-day Shoulder Season · Croatia Split · 42ft Catamaran · 6 Paying Guests (+1 Skipper in Option B) · excl. guest groceries",
+      "ground_id": "croatia-split",
+      "crew_size": 6,
+      "season": "shoulder",
+      "option_a": {
+        "label": "Self-Skippered Bareboat (ICC + VHF Required)",
+        "advertised_base_eur": 5800,
+        "mandatory_extras_and_waiver_eur": 910,
+        "statutory_taxes_eur": 56,
+        "moorings_and_marinas_eur": 682,
+        "fuel_and_utilities_eur": 310,
+        "skipper_all_in_eur": 0,
+        "true_all_in_eur": 7758,
+        "per_person_eur": 1293,
+        "hidden_markup_pct": 33.8
+      },
+      "option_b": {
+        "label": "Skippered Charter (Fee + Meals + 10% Customary Tip)",
+        "advertised_base_eur": 5800,
+        "mandatory_extras_and_waiver_eur": 910,
+        "statutory_taxes_eur": 65,
+        "moorings_and_marinas_eur": 682,
+        "fuel_and_utilities_eur": 310,
+        "skipper_all_in_eur": 1862,
+        "true_all_in_eur": 9629,
+        "per_person_eur": 1605,
+        "hidden_markup_pct": 66
+      },
+      "delta_eur": -1871,
+      "delta_per_person_eur": -312,
+      "abs_savings_eur": 1871,
+      "cheaper_option": "option_a",
+      "verdict": "A hired skipper actually adds €1,871 (+€312/guest across 6 guests), NOT just the €1,470 daily rate — because contracts require covering skipper meals (~€245/wk), tourist tax, and a 10% customary tip (~€147), plus reserving a bow forepeak cabin."
+    },
+    {
+      "id": "july-peak-vs-may-sept-shoulder",
+      "title": "July Peak vs May / September Shoulder Season",
+      "subtitle": "7-day Croatia Split · 42ft Catamaran · 8 Crew · Bareboat + Damage Waiver + 3 ACI Marinas + 2 Buoys (excl. groceries)",
+      "ground_id": "croatia-split",
+      "crew_size": 8,
+      "season": "peak_vs_shoulder",
+      "option_a": {
+        "label": "July / August Peak Season",
+        "advertised_base_eur": 8600,
+        "mandatory_extras_and_waiver_eur": 910,
+        "statutory_taxes_eur": 74,
+        "moorings_and_marinas_eur": 862,
+        "fuel_and_utilities_eur": 310,
+        "true_all_in_eur": 10756,
+        "per_person_eur": 1345,
+        "hidden_markup_pct": 25.1
+      },
+      "option_b": {
+        "label": "May / September Shoulder Season",
+        "advertised_base_eur": 5800,
+        "mandatory_extras_and_waiver_eur": 910,
+        "statutory_taxes_eur": 74,
+        "moorings_and_marinas_eur": 682,
+        "fuel_and_utilities_eur": 310,
+        "true_all_in_eur": 7776,
+        "per_person_eur": 972,
+        "hidden_markup_pct": 34.1
+      },
+      "delta_eur": 2980,
+      "delta_per_person_eur": 373,
+      "verdict": "Shifting from July to late May or mid-September saves €2,980 total (€373/person) with warm swimming water (Sep), 40% fewer berth queues at Palmižana/Korčula, and lower ACI shoulder berth rates."
+    },
+    {
+      "id": "marinas-every-night-vs-mixed-anchorages",
+      "title": "Marinas Every Night vs 50/50 Anchorages & Buoys",
+      "subtitle": "7-day Peak Season · Croatia Split · 42ft Catamaran · 8 Crew · 6 Away Nights (excl. groceries)",
+      "ground_id": "croatia-split",
+      "crew_size": 8,
+      "season": "peak",
+      "option_a": {
+        "label": "6 Nights Full ACI Marinas (Peak +100% Catamaran Rate)",
+        "advertised_base_eur": 8600,
+        "mandatory_extras_and_waiver_eur": 910,
+        "statutory_taxes_eur": 74,
+        "moorings_and_marinas_eur": 1464,
+        "fuel_and_utilities_eur": 310,
+        "true_all_in_eur": 11358,
+        "per_person_eur": 1420,
+        "hidden_markup_pct": 32.1
+      },
+      "option_b": {
+        "label": "1 Marina + 2 Mooring Buoys + 3 Free Anchorages",
+        "advertised_base_eur": 8600,
+        "mandatory_extras_and_waiver_eur": 910,
+        "statutory_taxes_eur": 74,
+        "moorings_and_marinas_eur": 374,
+        "fuel_and_utilities_eur": 310,
+        "true_all_in_eur": 10268,
+        "per_person_eur": 1284,
+        "hidden_markup_pct": 19.4
+      },
+      "delta_eur": 1090,
+      "delta_per_person_eur": 136,
+      "verdict": "Booking ACI marinas every night on a peak-season catamaran burns €1,464 in dockage alone! Mixing 3 free anchorages, 2 buoys, and 1 mid-week marina water/power stop saves €1,090/week (€136/person)."
+    }
+  ]
+}
